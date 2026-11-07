@@ -12,6 +12,7 @@
 - [Reisepass](QUIZ-REISEPASS.md): Reiseübersicht und Fehlerübungen.
 - [Quizwelten](QUIZWELTEN.md): Zuordnung über Kategorien und Fragen.
 - [Mediathek](MEDIA.md): Bildreiter, Austausch und Auswirkungen auf Profile.
+- [QuizHero-Bildstil](QUIZHERO-BILDSTIL.md): Eigene Fotos mit losen Low-Poly-Referenzen umsetzen; lokaler Skill und Ausgabepruefung.
 - [Gestaltung und Bedienung](DESIGN.md): Gemeinsame Dialoge, Karten und Rückmeldungen.
 - [Persönliche Hinweise](hinweise.md): Unveränderte Erinnerungssammlung des Nutzers.
 

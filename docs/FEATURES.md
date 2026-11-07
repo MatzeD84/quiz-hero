@@ -22,6 +22,8 @@ Heldenbelohnungen heißen im Quizabschluss „Neuer Held freigeschaltet“. Die 
 
 ## Lokal umgesetzt, noch nicht veröffentlicht
 
+Am 07.11.2026 vorbereitet: [Lokaler Bildstil-Skill](QUIZHERO-BILDSTIL.md) fuer eigene Fotos mit selektivem Low-Poly-Stil und vierzehn losen Gestaltungsreferenzen aus Italien. Individuelle Farben, Lichtstimmungen und Tiefe bleiben erhalten. Anleitung und Referenzdateien geprueft; erster Engelsburg-Fototest als PNG mit 1536 x 1024 Pixeln erstellt und gesichtet. Nutzerbewertung der Stilstaerke noch offen. Keine Websiteaenderung oder Veroeffentlichung.
+
 Am 07.11.2026 ergänzt: In der Admin-Fragenliste begrenzt die Quizwelt die Kategorienauswahl; Tags stammen nur aus den Fragen der gewählten Welt und Kategorie. Ungültig gewordene Kategorie-/Tagauswahlen werden zurückgesetzt. Kategorien bleiben auch dann verfügbar, wenn nur einzelne Fragen direkt der Welt zugeordnet sind. 59 Frontendtests erfolgreich; keine Datenbankänderung.
 
 Der Frageneditor öffnet nach Filter-, Such- oder Sortierungsänderungen automatisch den ersten Treffer. Ohne Treffer erscheint ein Leerzustand; bei ungespeicherten Änderungen kann der Wechsel samt Filteränderung abgebrochen werden. Browserprüfung der Wechsel erfolgreich; noch nicht veröffentlicht.

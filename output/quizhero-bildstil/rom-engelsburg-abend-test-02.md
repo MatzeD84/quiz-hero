@@ -1,0 +1,9 @@
+# Engelsburg: feinere Facetten
+
+07.11.2026. Eingebaute Bildgenerierung; gezielte Bearbeitung von Test 01 nach Nutzerfeedback. Ergebnis: `rom-engelsburg-abend-test-02.png`, PNG, 1536 x 1024 Pixel (Dateikopf geprueft). Nicht veroeffentlicht.
+
+Sichtpruefung: Himmel und Wasser haben deutlich kleinere, kompaktere Facetten. Langgezogene Himmelsdreiecke zurueckgenommen, Wasserreflexionen feiner gegliedert. Blickwinkel, Bauwerke, Statuen und Abendstimmung im Wesentlichen erhalten; kleine generative Detailabweichungen bleiben moeglich. Nutzerbewertung dieser Variante steht aus. Praeferenz fuer feinere harmonische Facetten in den Stilregeln ergaenzt.
+
+## Verwendeter Prompt
+
+Edit this existing QuizHero illustration of Castel Sant'Angelo. Make a targeted refinement ONLY to the sky and water polygon treatment: replace the large, long stretched, sharp needle-like triangular shards with MUCH SMALLER, FINER, compact irregular triangular and polygonal facets, with balanced proportions and subtle neighboring color differences. Dense delicate harmonious tessellation, natural coherent sky and river, not fractured glass, no giant triangles or radiating starburst fans. Facets must remain visibly low-poly but blend into the atmosphere and reflections rather than look pasted on. Sky: preserve original blue-hour blue colors and pale wispy cloud shapes, but describe them with a fine-scale soft tonal mosaic. Water: preserve the blue-gray water and gold reflections in the same positions, using fine compact facets and subtly horizontal ripple organization without stretched sharp slivers or huge blocks. Keep ALL other aspects unchanged: exact framing, oblique perspective, detailed castle, bridge architecture, all statues, trees, skyline, warm illumination, spatial depth and absence of living people. Do not add or remove objects. No text, logo, border or watermark. Same 3:2 landscape composition, target PNG 1536x1024.
