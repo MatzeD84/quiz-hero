@@ -20,7 +20,15 @@ Heldenbelohnungen heißen im Quizabschluss „Neuer Held freigeschaltet“. Die 
 
 **Zufallsfunde:** Dritte Helden-Verfügbarkeit mit 0,01–100 % Chance je richtiger Antwort, zwei Nachkommastellen und Anzeige der damaligen Chance beim Fund. Winterseherin ist mit 50 % eingerichtet, auch auf Production. [Regeln und Pflege](HELDENBELOHNUNGEN.md).
 
+## Lokal umgesetzt, noch nicht veröffentlicht
+
+Am 07.11.2026 ergänzt: In der Admin-Fragenliste begrenzt die Quizwelt die Kategorienauswahl; Tags stammen nur aus den Fragen der gewählten Welt und Kategorie. Ungültig gewordene Kategorie-/Tagauswahlen werden zurückgesetzt. Kategorien bleiben auch dann verfügbar, wenn nur einzelne Fragen direkt der Welt zugeordnet sind. 59 Frontendtests erfolgreich; keine Datenbankänderung.
+
+Der Frageneditor öffnet nach Filter-, Such- oder Sortierungsänderungen automatisch den ersten Treffer. Ohne Treffer erscheint ein Leerzustand; bei ungespeicherten Änderungen kann der Wechsel samt Filteränderung abgebrochen werden. Browserprüfung der Wechsel erfolgreich; noch nicht veröffentlicht.
+
 ## Vorgemerkt, noch nicht umgesetzt
+
+Am 01.11.2026 ergänzt: [24 neue Fähigkeitsideen und sechs bisher offene Fähigkeiten](HELDENFAEHIGKEITEN-IDEEN.md), nach Standard, stark und legendär geordnet. Reine Konzeption; kein neuer Effekt implementiert.
 
 - Weitere Fähigkeiten und Lernbedingungen: siehe [Fähigkeitsideen](Heldenfähigkeit.md).
 - Sammlung um neue Städte, Auszeichnungen und kosmetische Belohnungen erweitern: siehe [Souvenirs](Souvenir.md).

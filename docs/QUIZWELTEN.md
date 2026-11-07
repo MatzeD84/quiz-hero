@@ -18,7 +18,18 @@ Die Fragenliste zeigt die Zuordnung und bietet Weltfilter sowie **Ohne Zuordnung
 
 Momentan bleibt die Startseite kategorien- und themenbasiert. Es gibt keinen versteckten Italien-Filter. Reisepass, Fehlerübungen und Souvenirs bleiben ebenfalls kategorienbezogen; eine Welt ist keine zusätzliche Zugriffsschranke.
 
+## Abhängige Filter in der Fragenliste
+
+Lokal ergänzt am 07.11.2026, noch nicht veröffentlicht: Eine ausgewählte Quizwelt begrenzt die Kategorien auf zugeordnete Kategorien und solche mit direkt zugeordneten Fragen. Tags werden nur aus den Fragen der gewählten Welt und Kategorie angeboten. Ohne Kategorieauswahl gelten die Tags der gewählten Welt, ohne Weltwahl alle Welten. Die Textsuche verändert die Dropdown-Auswahl nicht.
+
+Passende Auswahlen bleiben erhalten; ungültige Kategorien oder Tags springen auf „Alle“ zurück. „Ohne Zuordnung“ zeigt die Kategorien und Tags tatsächlich unzugeordneter Fragen. Diese Filter betreffen nur die Fragenliste, nicht die Zuordnung im Bearbeitungsformular. Keine Datenbankänderung erforderlich; 59 Frontendtests erfolgreich.
+
+**Frage öffnen:** Lokal ergänzt am 07.11.2026: Nach einer Änderung von Kategorie, Tag, Quizwelt, Suche oder Sortierung öffnet der Editor automatisch die erste Frage der gefilterten Liste. Keine Treffer zeigen einen Leerzustand statt einer fremden Frage. Beim Datenneuladen bleibt die geöffnete Frage nur erhalten, wenn sie weiterhin zur Auswahl passt. Ungespeicherte Änderungen werden vor einem notwendigen Fragenwechsel abgefragt; bei Abbrechen bleiben Filter und Eingaben erhalten. Automatische Wechsel verschieben den Fokus beim Tippen nicht. Einzelne andere Treffer lassen sich weiterhin direkt anklicken. Bei einer Florenz-Frage bleibt Italien automatisch angekreuzt, gesperrt und mit „über Kategorie Florenz“ gekennzeichnet.
+
+Prüfung: 59 Frontendtests sowie Browserprüfung mit simulierten Adminantworten für Kategorie-/Tagwechsel, gesperrte Vererbung, Abbrechen bei ungespeicherten Änderungen, Leerzustand und Rückkehr zu Treffern. Keine echten Fragen gespeichert und keine Datenbankänderung.
+
 ## Später möglich, noch nicht umgesetzt
+
 
 - Eine gestaltete Weltwahl mit eigenen Motiven und Einstiegsseiten.
 - Kategorienübergreifende Weltrunden.

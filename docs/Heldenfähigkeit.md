@@ -40,6 +40,8 @@ Bei Veröffentlichung eingestellt: Heldenblick 0, Neues Abenteuer 1, Schutzschil
 
 ## Vorgemerkt, noch nicht umgesetzt
 
+Die vollständige [Ideensammlung für Heldenfähigkeiten](HELDENFAEHIGKEITEN-IDEEN.md) enthält 24 neue Vorschläge in den Klassen Standard, stark und legendäre Hero-Fähigkeiten sowie die sechs bereits vorgemerkten Effekte. Alle bleiben Konzepte, keine spielbaren Funktionen. Die Kurzliste darunter hält die bisherigen offenen Ansätze fest.
+
 | Idee | Gedanke und offene Grenze |
 |---|---|
 | **Dunkler Pakt** | Zweiten Versuch aufgeben und bei richtiger erster Antwort zwei Zusatzpunkte erhalten. Punktewertung und Kombinationen vorher festlegen. |

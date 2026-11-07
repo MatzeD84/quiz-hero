@@ -6,6 +6,7 @@
 
 - [Featureübersicht](FEATURES.md): Was fertig ist und was erst vorgemerkt wurde.
 - [Heldenfähigkeiten](Heldenfähigkeit.md): Wirkung, Erlernen, Startfähigkeiten und Adminpflege.
+- [Fähigkeitsideen](HELDENFAEHIGKEITEN-IDEEN.md): 24 neue Vorschläge und bisher offene Fähigkeiten, nach Stärke geordnet.
 - [Heldenbelohnungen](HELDENBELOHNUNGEN.md): Bedingungen für neue Helden und konkrete Beispiele.
 - [Souvenirs](Souvenir.md): Reisestempel, Reisemarken und persönliche Sammlung.
 - [Reisepass](QUIZ-REISEPASS.md): Reiseübersicht und Fehlerübungen.

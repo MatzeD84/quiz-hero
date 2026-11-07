@@ -14,6 +14,7 @@ import { createAvatarAdmin } from './admin/avatars.js?v=dev';
 import { createAbilityAdmin } from './admin/abilities.js?v=dev';
 import { categoryWorldRemovalImpact } from './admin/world-impact.js?v=dev';
 import { renderQuestionWorldChoices, selectedDirectQuestionWorlds } from './admin/question-world-choices.js?v=dev';
+import { questionFilterOptions, questionMatchesWorld } from './admin/question-filters.js?v=dev';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
@@ -163,6 +164,9 @@ let categories = [];
 let worlds = [];
 let questions = [];
 let selectedQuestionId = '';
+const questionFilterSelectors = ['#js-admin-question-search', '#js-admin-filter-category', '#js-admin-filter-tag', '#js-admin-filter-world', '#js-admin-question-sort'];
+let acceptedQuestionFilters = null;
+const readQuestionFilters = () => questionFilterSelectors.map(selector => $(selector).value);
 let activeAdminTab = 'edit';
 let pendingCategoryImageFile = null;
 let pendingCategoryPreviewUrl = '';
@@ -213,12 +217,10 @@ async function loadData() {
         formGuard.clean($('#js-admin-category-form'));
     }
     renderQuestions();
-    if (!selectedQuestionId && questions[0]) {
-        fillQuestion(questions[0]);
-    } else if (selectedQuestionId) {
-        const selected = questions.find(question => String(question.id) === String(selectedQuestionId));
-        if (selected) fillQuestion(selected);
-    }
+    const visible = getFilteredQuestions();
+    const selected = visible.find(question => String(question.id) === String(selectedQuestionId));
+    showFilteredQuestion(selected || visible[0]);
+    acceptedQuestionFilters = readQuestionFilters();
 }
 
 async function loadMedia(kind=activeMediaKind) {
@@ -302,19 +304,14 @@ function questionWorldSummary(question) {
 
 function renderCategories() {
     const select = $('#js-admin-category');
-    const filterSelect = $('#js-admin-filter-category');
     const editSelect = $('#js-admin-category-edit-select');
     select.innerHTML = '';
-    filterSelect.innerHTML = '<option value="">Alle Kategorien</option>';
     editSelect.innerHTML = '<option value="">Neue Kategorie</option>';
     categories.forEach(category => {
         const option = document.createElement('option');
         option.value = category.id;
         option.textContent = category.title;
         select.appendChild(option);
-
-        const filterOption = option.cloneNode(true);
-        filterSelect.appendChild(filterOption);
 
         const editOption = option.cloneNode(true);
         editSelect.appendChild(editOption);
@@ -541,12 +538,14 @@ function renderPendingMediaDetail(file) {
     detail.querySelectorAll('.admin-media-detail__meta dd')[2].textContent = formatBytes(file.size);
 }
 
-function renderTagFilter() {
+function renderTagFilter(categoryId = $('#js-admin-filter-category').value) {
     const tagSelect = $('#js-admin-filter-tag');
     const currentValue = tagSelect.value;
-    const tags = [...new Set(questions.flatMap(question => question.tag || []))]
-        .filter(Boolean)
-        .sort((a, b) => a.localeCompare(b, 'de'));
+    const categorySelect = $('#js-admin-filter-category');
+    const options = questionFilterOptions(categories, questions, $('#js-admin-filter-world').value, categoryId);
+    categorySelect.replaceChildren(new Option('Alle Kategorien', ''), ...options.categories.map(category => new Option(category.title, category.id)));
+    categorySelect.value = options.categoryId;
+    const tags = options.tags;
     tagSelect.innerHTML = '<option value="">Alle Tags</option>';
     tags.forEach(tag => {
         const option = document.createElement('option');
@@ -576,7 +575,7 @@ function getFilteredQuestions() {
             ...tags
         ].join(' ').toLowerCase();
 
-        return (!worldId || (worldId === '__unassigned' ? !question.worldIds?.length : question.worldIds?.includes(worldId)))
+        return questionMatchesWorld(question, worldId)
             && (!categoryId || question.categoryId === categoryId)
             && (!tag || tags.includes(tag))
             && (!search || searchable.includes(search));
@@ -647,6 +646,7 @@ function formatResultCount(count) {
 }
 
 function renderQuestions() {
+    renderTagFilter();
     const list = $('#js-admin-question-list');
     const filteredQuestions = getFilteredQuestions();
     list.innerHTML = '';
@@ -1096,7 +1096,9 @@ function setupDropzone({ dropzoneSelector, fileInputSelector, onFile }) {
     });
 }
 
-function fillQuestion(question = {}) {
+function fillQuestion(question = {}, { focus = true } = {}) {
+    $('#js-admin-question-form').classList.remove('u-hidden');
+    $('#js-admin-question-empty').classList.add('u-hidden');
     $('#js-admin-question-form').dataset.contentVersion = question.contentVersion || '';
     $('#js-admin-form-title').textContent = question.id ? 'Frage bearbeiten' : 'Neue Frage';
     selectedQuestionId = question.id || '';
@@ -1124,11 +1126,41 @@ function fillQuestion(question = {}) {
     updateImageState();
     renderQuestions();
     formGuard.clean($('#js-admin-question-form'));
-    if (window.matchMedia('(max-width: 768px)').matches) {
+    if (focus && window.matchMedia('(max-width: 768px)').matches) {
         $('#js-admin-form-title').tabIndex = -1;
         $('#js-admin-form-title').focus();
         $('#js-admin-form-title').scrollIntoView({ block: 'start' });
     }
+}
+
+function showFilteredQuestion(question) {
+    fillQuestion(question || {}, { focus: false });
+    if (!question) {
+        $('#js-admin-question-form').classList.add('u-hidden');
+        $('#js-admin-question-empty').classList.remove('u-hidden');
+        $('#js-admin-form-title').textContent = 'Keine passende Frage';
+    }
+}
+
+function changeQuestionFilters() {
+    if (JSON.stringify(readQuestionFilters()) === JSON.stringify(acceptedQuestionFilters)) return;
+    const previous = acceptedQuestionFilters;
+    renderTagFilter();
+    const first = getFilteredQuestions()[0];
+    const changesQuestion = String(first?.id || '') !== String(selectedQuestionId)
+        || (!first && !$('#js-admin-question-form').classList.contains('u-hidden'));
+    if (changesQuestion && !formGuard.confirm()) {
+        if (previous) {
+            questionFilterSelectors.forEach((selector, index) => { $(selector).value = previous[index]; });
+            renderTagFilter(previous[1]);
+            $('#js-admin-filter-tag').value = previous[2];
+        }
+        renderQuestions();
+        return;
+    }
+    if (changesQuestion) showFilteredQuestion(first);
+    else renderQuestions();
+    acceptedQuestionFilters = readQuestionFilters();
 }
 
 function fillCategory(category = {}) {
@@ -1361,9 +1393,8 @@ async function init() {
     $$('[data-admin-tab]').forEach(button => {
         button.addEventListener('click', () => setAdminTab(button.dataset.adminTab, { clearStatus: true }));
     });
-    ['#js-admin-question-search', '#js-admin-filter-category', '#js-admin-filter-tag', '#js-admin-filter-world', '#js-admin-question-sort'].forEach(selector => {
-        $(selector).addEventListener('input', renderQuestions);
-        $(selector).addEventListener('change', renderQuestions);
+    questionFilterSelectors.forEach(selector => {
+        $(selector).addEventListener(selector === '#js-admin-question-search' ? 'input' : 'change', changeQuestionFilters);
     });
     setupDropzone({
         dropzoneSelector: '#js-admin-image-dropzone',

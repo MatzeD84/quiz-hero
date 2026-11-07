@@ -26,6 +26,34 @@ import { categoryWorldRemovalImpact } from '../public/js/admin/world-impact.js';
 import { abilityUseReason } from '../public/js/hero-abilities.js';
 import { abilityDialogItems } from '../public/js/quiz-abilities.js';
 import { avatarRewardSummary } from '../public/js/admin/avatar-rewards.js';
+import { questionFilterOptions } from '../public/js/admin/question-filters.js';
+
+test('admin question filters narrow categories by world and tags by world/category without hiding directly assigned questions', () => {
+    const categories = [{id:'florenz',worldIds:['italien']},{id:'rom',worldIds:['italien']},{id:'berlin',worldIds:['deutschland']},{id:'leer',worldIds:['italien']}];
+    const questions = [
+        {categoryId:'florenz',worldIds:['italien'],tag:['Kunst','Architektur']},
+        {categoryId:'rom',worldIds:['italien'],tag:['Antike']},
+        {categoryId:'berlin',worldIds:['deutschland'],tag:['Politik']},
+        {categoryId:'florenz',worldIds:['italien','kunst'],tag:['Malerei']},
+        {categoryId:'berlin',worldIds:[],tag:['Offen']}
+    ];
+    const city = questionFilterOptions(categories,questions,'','florenz');
+    assert.deepEqual(city.tags,['Architektur','Kunst','Malerei']);
+    const world = questionFilterOptions(categories,questions,'italien','berlin');
+    assert.deepEqual(world.categories.map(c=>c.id),['florenz','rom','leer']);
+    assert.equal(world.categoryId,'');
+    assert.equal(world.tags.includes('Politik'),false);
+    const direct = questionFilterOptions(categories,questions,'kunst','florenz');
+    assert.deepEqual(direct.categories.map(c=>c.id),['florenz']);
+    assert.deepEqual(direct.tags,['Malerei']);
+    const unassigned = questionFilterOptions(categories,questions,'__unassigned','florenz');
+    assert.deepEqual(unassigned.categories.map(c=>c.id),['berlin']);
+    assert.deepEqual(unassigned.tags,['Offen']);
+    assert.equal(unassigned.categoryId,'');
+    assert.equal(questionFilterOptions(categories,questions,'','rom').categoryId,'rom');
+    assert.deepEqual(questionFilterOptions(categories,questions,'italien','leer').tags,[]);
+    assert.deepEqual(questionFilterOptions(categories,questions,'missing','rom').categories,[]);
+});
 
 test('email verification does not store a profile or replace the existing login', async () => {
     const service = new UserService({ fetchFn: async () => new Response(JSON.stringify({ok:true,message:'E-Mail bestätigt.'})) });
