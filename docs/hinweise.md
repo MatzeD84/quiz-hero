@@ -99,37 +99,14 @@ https://quiz-hero.de/, API, Admin-Login-Endpoint, Sitemap.
 Admin-Bereich: sehr hoher Nutzen:
 
 
-Tag-Verwaltung im Admin
-Tags aktuell eher Seed/JSON-lastig. Später: Tags anlegen, Icons wählen, aktivieren/deaktivieren.
 
-Bulk-Editor
-Mehrere Fragen markieren: Kategorie ändern, Tag hinzufügen, aktiv/deaktiv setzen.
 
-Qualitätsstatus pro Frage
-Felder wie draft, review, published, needs_source, verified.
-
-Quellenfeld pro Frage
-source_url, source_title, verified_at. Gut für Qualität, SEO und Vertrauen.
-
-KI-Assistent im Admin
-Button: „3 falsche Antworten vorschlagen“, „Erklärung vereinfachen“, „SEO-Text für Kategorie generieren“. Immer mit manueller Freigabe.
 
 -----
 
 
 User-Account & Motivation
 
-Persistenter Spieler-Account light
-Erstmal ohne E-Mail: Name + Avatar + Token. Später optional E-Mail/Magic Link.
-
-Fortschritt pro Kategorie
-„Rom: 18/60 Fragen gemeistert“, „Beste Punktzahl“, „zuletzt gespielt“.
-
-Badges/Achievements
-Beispiele: „Antike-Experte“, „Rom-Kenner“, „10 richtige Antworten in Folge“, „Hero-Frage beim ersten Versuch“.
-
-Profilseite
-Öffentliche oder private Statistik: Punkte, Kategorien, Badges, letzte Quizrunden.
 
 spätere Features:
     - quiz_user_settings - Für Einstellungen wie Sprache, Sound an/aus, Animationen reduziert, Newsletter nein/ja, Theme.

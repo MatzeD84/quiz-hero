@@ -28,6 +28,11 @@
 - Native Buttons mit `disabled` sperren. `aria-disabled="true"` allein blockiert keine Aktion: Verhalten ebenfalls absichern. Bei fehlender Browser-Unterstuetzung Begruendung und Alternative anzeigen.
 - Ausnahme: Als richtig/falsch markierte Quizantworten bleiben nach dem Sperren deckend, damit die Ergebnisfarben gut lesbar bleiben.
 
+## Fotos im QuizHero-Bildstil
+
+- Bei der Umwandlung eigener Fotos in QuizHero-Fragenbilder den lokalen Skill `.agents/skills/quizhero-bildstil/SKILL.md` lesen und verwenden. Ablauf und Grenzen: `docs/QUIZHERO-BILDSTIL.md`.
+- Referenzen sind lose Gestaltungshilfen fuer Low-Poly und Details. Farben, Licht, Perspektive, Tiefe und Eigenart des jeweiligen Fotos erhalten; keine einheitliche Gesamtoptik oder starre Hauptreferenz erzwingen.
+
 ## Quizfragen erstellen
 
 Wenn der Nutzer neue Quizfragen, einen Fragensatz oder eine importierbare Fragen-JSON anfordert:
