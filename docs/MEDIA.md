@@ -1,5 +1,7 @@
 # Mediathek
 
+**Production-Stand 14.11.2026:** Die hier bislang als lokal beschriebenen Änderungen sind mit Release `73bb60c53c13-20261114153204` veröffentlicht. Die lokalen Prüfberichte unten bleiben als Entwicklungsnachweis erhalten.
+
 ## Kleine Bildvorschauen (lokal umgesetzt, noch nicht veröffentlicht)
 
 Galerien in der Mediathek, Heldenauswahl und Belohnungssammlung laden automatisch kleine Vorschauen mit maximal 320 Pixeln Kantenlänge. Die große Mediathek-Ansicht verwendet weiterhin das Original. PNG-Originale bleiben unverändert; die Vorschau wird als WebP mit erhaltener Transparenz gespeichert, sofern sie kleiner ist. Andernfalls bleibt das Original im Einsatz.

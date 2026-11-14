@@ -1,5 +1,13 @@
 # Hostinger production
 
+## Quizdarstellung, Adminpflege und Bildperformance – 14.11.2026
+
+Release `73bb60c53c13-20261114153204`, Commit `73bb60c53c138fdc6e9fdaec05fa9587c3353103`, auf https://quiz-hero.de aktiviert und per HTTPS bestätigt. Enthält die seit dem letzten Release vorbereiteten Adminverbesserungen, Bildvorschauen/Cache/Vorladen sowie die kompakte Fähigkeitenleiste mit Info-Icon und Punkteanimation. Das Quiz-Modal zeigt nur einsetzbare, unverbrauchte Fähigkeiten; der Header aktualisiert den Punktestand ohne Animation.
+
+68 lokale Frontendtests, CSS-/BEM-Prüfung und serverseitiger Build mit PHP-Lint, SEO, Migrationsprüfung und HTTPS-Freigabe erfolgreich. Ausgelieferte Module und Styles für Info-Icon, Verfügbarkeitsfilter, grüne Punkte und dunkelgraues +0 bestätigt. GD/WebP verfügbar; Sammellauf bereitete 177 Bilder vor. Keine echten Spielabschlüsse oder Accounts zu Testzwecken erzeugt.
+
+Vorabbackup: `private/backups/before-heroes-20261114153116/` mit Datenbank, Konfiguration, Uploads und Manifest. Keine Migration und kein Import lokaler Daten; Schema bleibt 028. Vorheriges Dateirelease `b60be48625bc-20261101153903` bleibt für einen Rücksprung erhalten. Thumbnails sind abgeleitete Dateien im gemeinsamen Uploadcache; Originale bleiben erhalten. Ein Dateirücksprung stellt keine Datenbank wieder her. Die hier nachgepflegte Dokumentation ist kein erneutes Code-Deployment.
+
 ## Zufallsfunde für Helden – 01.11.2026
 
 Release `b60be48625bc-20261101153903`, Commit `b60be48625bcf0b7c91aec26e654a5e8e392e46e`, auf https://quiz-hero.de aktiv. Migration 028 vor Aktivierung angewendet. Anschließend ausschließlich die vorhandene Winterseherin auf `random_drop`, aktiv, 5000 Hundertstelprozent (= 50 %) gesetzt. Keine aktive Leistungsregel überschrieben, kein neuer Held und keine persönliche Freischaltung angelegt. Pflege: **Helden → Winterseherin → Verfügbarkeit: Zufallsfund**.

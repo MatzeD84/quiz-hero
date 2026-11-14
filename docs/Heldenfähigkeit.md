@@ -1,5 +1,7 @@
 # Heldenfähigkeiten
 
+**Production-Stand 14.11.2026:** Die hier bislang als lokal beschriebenen Änderungen sind mit Release `73bb60c53c13-20261114153204` veröffentlicht. Die lokalen Prüfberichte unten bleiben als Entwicklungsnachweis erhalten.
+
 Stand: 31.10.2026 · veröffentlicht. Die erste Version ist abgeschlossen; die unten genannten Erweiterungen sind Ideen.
 
 ## So funktioniert es
