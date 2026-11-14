@@ -63,6 +63,7 @@ try {
         'admin-media-replace' => admin_image_upload(true),
         'admin-media-list' => admin_media_list(),
         'admin-media-delete' => admin_media_delete(),
+        'admin-thumbnail-regenerate' => admin_thumbnail_regenerate(),
         'admin-users-list' => admin_users_list(),
         'admin-souvenirs' => admin_souvenirs(),
         'admin-avatars' => admin_avatars(),

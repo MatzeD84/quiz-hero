@@ -1,3 +1,5 @@
+import { cachedImageUrl } from './image-cache.js?v=dev';
+
 const dateFormat = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
 export function passportDate(value) {
     const date = new Date(value);
@@ -39,7 +41,7 @@ function image(selection, className) {
     try { url = new URL(selection.image, location.href); } catch { return null; }
     if (url.origin !== location.origin || !url.pathname.startsWith('/images/')) return null;
     const img = element('img', className);
-    img.src = url.href; img.alt = ''; img.loading = 'lazy'; img.width = 1536; img.height = 1024;
+    img.src = cachedImageUrl(url.href); img.alt = ''; img.loading = 'lazy'; img.width = 1536; img.height = 1024;
     img.addEventListener('error', () => img.remove(), { once: true });
     return img;
 }

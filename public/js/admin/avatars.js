@@ -1,3 +1,6 @@
+import { thumbnailUrl } from '../thumbnail.js?v=dev';
+import { cachedImageUrl } from '../image-cache.js?v=dev';
+import { createThumbnailRegenerateButton } from './thumbnail-regenerate.js?v=dev';
 import { createFormGuard } from '../form-guard.js?v=dev';
 
 export function createAvatarAdmin({api,uploadImage,setupDropzone,loadMedia}) {
@@ -15,14 +18,14 @@ export function createAvatarAdmin({api,uploadImage,setupDropzone,loadMedia}) {
     grid.classList.add('admin-media-grid');
     const field=name=>form.elements.namedItem(name);let rows=[],current=null,busy=false,subTab='images';
     const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='account-action-link avatar-admin__delete';deleteButton.textContent='Profilbild löschen';editor.append(deleteButton);
-    const updatePreview=()=>{preview.hidden=!field('image').value;if(field('image').value)preview.src='../'+field('image').value;else preview.removeAttribute('src');};
+    const updatePreview=()=>{preview.hidden=!field('image').value;if(field('image').value)preview.src=cachedImageUrl('../'+field('image').value);else preview.removeAttribute('src');};
     const guard=createFormGuard([form],status,updatePreview);
     function render(){
         const term=search.value.trim().toLocaleLowerCase('de');const visible=rows.filter(r=>r.label.toLocaleLowerCase('de').includes(term));
         count.textContent=`${visible.length} von ${rows.length} Profilbildern`;grid.replaceChildren();
         for(const row of visible){
             const button=document.createElement('button');button.type='button';button.className='avatar-admin__card admin-media-card';button.classList.toggle('admin-media-card--active',row.avatar_key===current?.avatar_key);button.setAttribute('aria-pressed',String(row.avatar_key===current?.avatar_key));button.setAttribute('aria-label',`${row.label} bearbeiten`);
-            const image=document.createElement('img');image.src='../'+row.image_url;image.alt='';image.width=112;image.height=112;image.loading='lazy';
+            const image=document.createElement('img');image.src=thumbnailUrl('../'+row.image_url,row.thumbnailRevision);image.alt='';image.width=112;image.height=112;image.loading='lazy';
             const name=document.createElement('strong');name.className='admin-media-card__name';name.textContent=row.label;name.title=row.label;
             const type=document.createElement('span');type.className='admin-media-card__meta';type.textContent=`${Number(row.enabled)?'Aktiv':'Deaktiviert'} · ${row.unlock_rule?'Belohnung':'Frei verfügbar'}`;
             button.append(image,name,type);
@@ -33,6 +36,11 @@ export function createAvatarAdmin({api,uploadImage,setupDropzone,loadMedia}) {
     function fill(row=null){
         current=row;form.reset();field('label').value=row?.label||'';field('image').value=row?.image_url||'';status.textContent='';
         deleteButton.hidden=!row||row.avatar_key==='hero';
+        editor.querySelector('[data-thumbnail-action]')?.remove();
+        if(row){
+            const regenerate=createThumbnailRegenerateButton({api,path:row.image_url,onSuccess:revision=>{row.thumbnailRevision=revision;render();}});
+            regenerate.dataset.thumbnailAction='true';editor.append(regenerate);
+        }
         editor.querySelector('h3').textContent=row?'Profilbild bearbeiten':'Neues Profilbild';
         form.querySelector('.admin-form__hint').textContent=row?'Hier kannst du das Bild austauschen. Weitere Einstellungen findest du unter Helden.':'Neue Bilder erhalten den Dateinamen als vorläufigen Heldennamen und sind zunächst inaktiv. Unter Helden benennen und aktivieren.';
         updatePreview();guard.clean(form);render();

@@ -1,3 +1,4 @@
+import { thumbnailUrl } from '../thumbnail.js?v=dev';
 import { createFormGuard } from '../form-guard.js?v=dev';
 
 export function createSouvenirAdmin({api,getCategories,uploadImage,setupDropzone}) {
@@ -28,7 +29,7 @@ export function createSouvenirAdmin({api,getCategories,uploadImage,setupDropzone
         grid.replaceChildren();
         for(const d of visible){
             const button=document.createElement('button');button.type='button';button.className='souvenir-admin__card';button.setAttribute('aria-pressed',String(current?.souvenir_key===d.souvenir_key));
-            const image=document.createElement('img');image.className='souvenir-admin__image';image.src='../'+d.image_url;image.alt='';image.width=112;image.height=112;image.loading='lazy';
+            const image=document.createElement('img');image.className='souvenir-admin__image';image.src=thumbnailUrl('../'+d.image_url);image.alt='';image.width=112;image.height=112;image.loading='lazy';
             const title=document.createElement('strong');title.textContent=d.title;
             const meta=document.createElement('span');meta.className='souvenir-admin__meta';meta.textContent=`${categories.get(d.category_id)||d.category_id} · ${d.rule_type==='first_visit'?'Reisestempel':`${d.target} Fragen`}`;
             const state=document.createElement('span');state.className='souvenir-admin__state';state.textContent=states[d.state];

@@ -1,3 +1,5 @@
+import { thumbnailUrl } from '../thumbnail.js?v=dev';
+import { cachedImageUrl } from '../image-cache.js?v=dev';
 import { createFormGuard } from '../form-guard.js?v=dev';
 
 export function avatarRewardSummary(rule, category = '') {
@@ -17,7 +19,7 @@ export function createAvatarRewardAdmin({ api, getCategories }) {
     const guard=createFormGuard([form],status,preview);
     function preview(){
         const data=payload(),avatar=avatars.find(a=>a.avatar_key===data.avatarKey),image=panel.querySelector('.avatar-reward-admin__preview');
-        image.hidden=!avatar;if(avatar)image.src='../'+avatar.image_url;
+        image.hidden=!avatar;if(avatar)image.src=cachedImageUrl('../'+avatar.image_url);
         const category=getCategories().find(c=>c.id===data.categoryId)?.title||data.categoryId;
         panel.querySelector('.avatar-reward-admin__summary p').textContent=avatarRewardSummary(data,category);
     }
@@ -37,7 +39,7 @@ export function createAvatarRewardAdmin({ api, getCategories }) {
         inventory.replaceChildren();panel.querySelector('[data-count]').textContent=`${rules.length} Heldenbelohnungen`;
         for(const rule of rules){
             const button=document.createElement('button');button.type='button';button.className='souvenir-admin__card';
-            const image=document.createElement('img');image.src='../'+rule.image_url;image.alt='';image.className='souvenir-admin__image';image.loading='lazy';
+            const image=document.createElement('img');image.src=thumbnailUrl('../'+rule.image_url);image.alt='';image.className='souvenir-admin__image';image.loading='lazy';
             const title=document.createElement('strong');title.textContent=rule.label;
             const summary=document.createElement('span');summary.className='souvenir-admin__meta';summary.textContent=avatarRewardSummary({target:rule.target,difficulty:rule.difficulty,attempts:rule.attempts,withoutHelp:Boolean(Number(rule.without_help)),period:rule.period},getCategories().find(c=>c.id===rule.category_id)?.title||rule.category_id);
             const state=document.createElement('span');state.className='souvenir-admin__state';state.textContent={draft:'Entwurf',active:'Aktiv',archived:'Archiviert'}[rule.state]+(!Number(rule.enabled)?' · Held inaktiv':rule.unlock_rule==='random_drop'?' · Pausiert: Held ist Zufallsfund':rule.unlock_rule==='manual'?' · In Heldenverwaltung pausiert':rule.unlock_rule==='hero_first_try'?' · Feste Helden-Regel':!rule.unlock_rule?' · Profil frei verfügbar':'');

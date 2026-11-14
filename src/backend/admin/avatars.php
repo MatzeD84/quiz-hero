@@ -5,7 +5,10 @@ function admin_avatars(): void
 {
     require_method('GET');require_admin();
     $rows=db()->query('SELECT * FROM quiz_avatars WHERE deleted_at IS NULL ORDER BY sort_order,avatar_key')->fetchAll();
-    foreach($rows as &$row) $row['contentVersion']=content_version($row);
+    foreach($rows as &$row) {
+        $row['contentVersion']=content_version($row);
+        $row['thumbnailRevision']=thumbnail_revision(normalize_local_image_path($row['image_url']));
+    }
     json_response(['ok'=>true,'avatars'=>$rows]);
 }
 

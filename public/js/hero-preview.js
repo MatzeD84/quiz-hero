@@ -1,3 +1,5 @@
+import { thumbnailUrl } from './thumbnail.js?v=dev';
+import { cachedImageUrl } from './image-cache.js?v=dev';
 import { openDialog, closeDialog, completeDialogSave } from './dialog.js?v=dev';
 import { normalizeAvatarUrl } from './config.js?v=dev';
 import { createLoadingStatus } from './admin/loading-status.js?v=dev';
@@ -25,7 +27,7 @@ export function createHeroPreview({ load, onSelect, isSelected = () => false, sa
         const request = ++generation;hero = null;select.disabled = true;list.replaceChildren();status.textContent = 'Fähigkeiten werden geladen …';
         list.hidden=true;dialog.querySelector('.hero-preview__hint').hidden=true;
         dialog.querySelector('.hero-preview__description')?.remove();
-        dialog.querySelector('h2').textContent = avatar.label;dialog.querySelector('header img').src = normalizeAvatarUrl(avatar.url);openDialog(dialog);
+        dialog.querySelector('h2').textContent = avatar.label;dialog.querySelector('header img').src = cachedImageUrl(normalizeAvatarUrl(avatar.url));openDialog(dialog);
         try {
             const data = await loading.track('Heldenfähigkeiten werden geladen …', () => load(avatar.key));
             if (request !== generation || !dialog.open) return;
@@ -36,7 +38,7 @@ export function createHeroPreview({ load, onSelect, isSelected = () => false, sa
             const descriptionText = document.createElement('p');descriptionText.className = 'hero-preview__description-text';description.append(descriptionTitle, descriptionText);list.after(description);
             for (const ability of (data.items || []).filter(item=>item.unlocked===true)) {
                 const button = document.createElement('button');button.type = 'button';button.className = 'hero-preview__ability';button.setAttribute('aria-expanded', 'false');button.setAttribute('aria-controls', description.id);
-                if (ability.image) { const image = document.createElement('img');image.src = normalizeAvatarUrl(ability.image);image.alt = '';image.width = 40;image.height = 40;button.append(image); }
+                if (ability.image) { const image = document.createElement('img');image.src = thumbnailUrl(normalizeAvatarUrl(ability.image));image.alt = '';image.width = 40;image.height = 40;button.append(image); }
                 const label = document.createElement('span');label.textContent = ability.title;button.append(label);list.append(button);
                 button.addEventListener('click', () => {
                     const open = button.getAttribute('aria-expanded') !== 'true';

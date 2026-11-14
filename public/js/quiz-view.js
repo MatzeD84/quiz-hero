@@ -6,12 +6,15 @@ import { CONFIG, LABELS, SELECTORS, getPointsForDifficulty } from './config.js?v
 import { applyImageWatermark, clearImageWatermark } from './image-watermark.js?v=dev';
 import { revealStatus } from './status-navigation.js?v=dev';
 import { bindResultShare } from './result-share.js?v=dev';
+import { cachedImageUrl } from './image-cache.js?v=dev';
+import { createQuestionImagePreloader } from './question-image-preload.js?v=dev';
 
 export class QuizView {
     constructor(selectors = SELECTORS) {
         this.elements = this.mapElements(selectors);
         this.resultModalTemplate = null;
         this.resultModalLoading = null;
+        this.questionImagePreloader = createQuestionImagePreloader();
     }
 
     mapElements(selectors) {
@@ -105,7 +108,7 @@ export class QuizView {
 
             if (category.icon) {
                 const icon = document.createElement('img');
-                icon.src = category.icon;
+                icon.src = cachedImageUrl(category.icon);
                 icon.alt = `${category.title} Icon`;
                 icon.width = 1536;
                 icon.height = 1024;
@@ -156,7 +159,7 @@ export class QuizView {
 
             if (tag.icon) {
                 const icon = document.createElement('img');
-                icon.src = tag.icon;
+                icon.src = cachedImageUrl(tag.icon);
                 icon.alt = `${tag.title} Icon`;
                 icon.width = 1536;
                 icon.height = 1024;
@@ -265,7 +268,7 @@ export class QuizView {
         }
         if (this.elements.selectionIcon) {
             if (icon) {
-                this.elements.selectionIcon.src = icon;
+                this.elements.selectionIcon.src = cachedImageUrl(icon);
                 const labelText = label || this.elements.selectionLabel?.textContent || '';
                 const altText = description ? `${labelText} - ${description}` : labelText;
                 this.elements.selectionIcon.alt = altText;
@@ -391,6 +394,8 @@ export class QuizView {
     }
 
     showCategories() {
+        this.imageRequest = (this.imageRequest || 0) + 1;
+        this.questionImagePreloader.clear();
         document.querySelector('#js-quiz-load-status')?.remove();
         this.showElement(this.elements.categoryContainer);
         this.hideElement(this.elements.questionCountContainer);
@@ -432,6 +437,8 @@ export class QuizView {
         }
 
         const imageRequest = this.imageRequest = (this.imageRequest || 0) + 1;
+        this.questionImagePreloader.clear();
+        const preloadNext = () => this.questionImagePreloader.preload(meta.nextQuestion);
         const showImage = type === 'image' && Boolean(imageUrl);
         if (showImage) {
             applyImageWatermark(questionImageContainer, {
@@ -442,8 +449,9 @@ export class QuizView {
             const loader = new Image();
             loader.onload = () => {
                 if (imageRequest !== this.imageRequest) return;
-                questionImage.src = imageUrl;
+                questionImage.src = cachedImageUrl(imageUrl);
                 questionImage.classList.remove('u-hidden');
+                preloadNext();
             };
             loader.onerror = () => {
                 if (imageRequest !== this.imageRequest) return;
@@ -452,12 +460,14 @@ export class QuizView {
                 this.renderBackgroundKnowledge('Das Bild konnte nicht geladen werden. Du kannst diese Frage mit Weiter überspringen.');
                 this.elements.nextButton.classList.remove('u-hidden');
                 question.skipped = true;
+                preloadNext();
             };
-            loader.src = imageUrl;
+            loader.src = cachedImageUrl(imageUrl);
         } else {
             clearImageWatermark(questionImageContainer);
             questionImage.classList.add('u-hidden');
             questionImage.src = '';
+            preloadNext();
         }
 
         answerButtons.forEach((btn, idx) => {
@@ -645,7 +655,7 @@ export class QuizView {
                 const progress = maxScore > 0 ? Math.max(0, Math.min(100, Math.round((score / maxScore) * 100))) : 0;
 
                 if (avatarEl) {
-                    avatarEl.src = user?.profileImageUrl || 'images/website/avatar/quizo.png';
+                    avatarEl.src = cachedImageUrl(user?.profileImageUrl || 'images/website/avatar/quizo.png');
                     avatarEl.alt = user?.username || user?.name ? `${user.username || user.name} Profilbild` : 'Quiz-Hero';
                 }
                 if (messageEl) messageEl.textContent = this.resultMessage({ score, maxScore }, user);

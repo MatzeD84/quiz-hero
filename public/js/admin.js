@@ -1,3 +1,7 @@
+import { thumbnailUrl } from './thumbnail.js?v=dev';
+import { cachedImageUrl } from './image-cache.js?v=dev';
+import { createThumbnailRegenerateButton } from './admin/thumbnail-regenerate.js?v=dev';
+import { createCatalogCache } from './admin/catalog-cache.js?v=dev';
 import { createAdminApi } from './admin/api-client.js?v=dev';
 import { importQuestionsFromJson, validateImportQuestions as validateImport } from './admin/import-validation.js?v=dev';
 import { createFormGuard } from './form-guard.js?v=dev';
@@ -94,9 +98,16 @@ const datasetLabels = {
     'admin-souvenirs': 'Souvenirs werden geladen …',
     'admin-avatars': 'Profilbilder werden geladen …'
 };
-const api = (action, payload = null) => !payload && action !== 'admin-me'
+const uncachedApi = (action, payload = null) => !payload && action !== 'admin-me'
     ? loadingStatus.track(datasetLabels[action] || 'Daten werden geladen …', () => requestApi(action, payload))
     : requestApi(action, payload);
+const mediaCatalogCache = createCatalogCache(action => uncachedApi(action));
+const api = async (action, payload = null) => {
+    if (!payload && ['admin-media-list', 'admin-avatars'].includes(action)) return mediaCatalogCache.get(action);
+    const result = await uncachedApi(action, payload);
+    if (payload && result.ok) mediaCatalogCache.clear();
+    return result;
+};
 
 const validateImageFile = file => {
     if (!file) {
@@ -146,6 +157,7 @@ const uploadImage = async ({ file, context = 'question', categoryId = '', catego
         throw new Error(data.error || `Upload fehlgeschlagen (HTTP ${response.status}).`);
     }
 
+    mediaCatalogCache.clear();
     return data;
 };
 
@@ -178,6 +190,7 @@ let pendingCategoryImageFile = null;
 let pendingCategoryPreviewUrl = '';
 let mediaItems = [];
 let activeMediaKind = 'images';
+let mediaLoadRequest = 0;
 let selectedMediaPath = '';
 let pendingMediaPath = new URLSearchParams(window.location.search).get('media') || '';
 let pendingMediaPreviewUrl = '';
@@ -232,9 +245,11 @@ async function loadData() {
 }
 
 async function loadMedia(kind=activeMediaKind) {
+        const request = ++mediaLoadRequest;
         if(kind!==activeMediaKind){clearPendingMediaPreview();clearMediaFilters();selectedMediaPath='';}
         activeMediaKind=kind;
         const data = await api('admin-media-list');
+        if (request !== mediaLoadRequest) return;
         if (!data.ok) throw new Error(data.error || 'Mediathek konnte nicht geladen werden.');
         mediaItems = (data.media || []).filter(item=>(item.mediaKind||'images')===activeMediaKind);
         $('#js-admin-media-panel .admin-section-heading h2').textContent=activeMediaKind==='souvenirs'?'Souvenir-Bilder':activeMediaKind==='abilities'?'Heldenfähigkeiten':'Mediathek';
@@ -419,7 +434,7 @@ function renderMedia() {
         button.className = 'admin-media-card';
         if (item.path === selectedMediaPath) button.classList.add('admin-media-card--active');
         button.innerHTML = '<img alt="" loading="lazy"><span class="admin-media-card__name"></span><span class="admin-media-card__meta"></span>';
-        button.querySelector('img').src = item.url;
+        button.querySelector('img').src = thumbnailUrl(item.url, item.thumbnailRevision);
         button.querySelector('.admin-media-card__name').textContent = item.filename;
         button.querySelector('.admin-media-card__meta').textContent = item.used ? `${item.usage.length} Verwendung(en)` : 'Unbenutzt';
         button.addEventListener('click', () => {
@@ -447,7 +462,7 @@ function renderMediaDetail(item) {
     }
     selectedMediaPath = item.path;
     detail.innerHTML = '<img class="admin-media-detail__image" alt=""><dl class="admin-media-detail__meta"><div><dt>Dateiname</dt><dd></dd></div><div><dt>Pfad</dt><dd></dd></div><div><dt>Größe</dt><dd></dd></div><div><dt>Abmessungen</dt><dd></dd></div><div><dt>Verwendung</dt><dd></dd></div></dl><div class="admin-media-detail__usage"></div><div class="admin-media-detail__actions"></div>';
-    detail.querySelector('.admin-media-detail__image').src = item.url;
+    detail.querySelector('.admin-media-detail__image').src = cachedImageUrl(item.url);
     const values = [
         item.filename,
         item.path,
@@ -486,6 +501,10 @@ function renderMediaDetail(item) {
     replaceButton.textContent = item.abilityUsed?'Fähigkeiten bearbeiten':item.souvenirUsed?'Souvenirs bearbeiten':'Bild austauschen';
     replaceButton.addEventListener('click', () => item.abilityUsed?setAdminTab('abilities'):item.souvenirUsed?setAdminTab('souvenirs'):mediaReplacement.open(item));
     actions.appendChild(replaceButton);
+    actions.appendChild(createThumbnailRegenerateButton({ api, path: item.path, onSuccess: revision => {
+        item.thumbnailRevision = revision;
+        renderMedia();
+    } }));
     if (item.deletable) {
         const deleteButton = document.createElement('button');
         deleteButton.id = 'js-admin-media-delete';
@@ -947,7 +966,7 @@ function updateImageState() {
     } else mediaLink.removeAttribute('href');
     previewWrap.classList.toggle('u-hidden', !imageUrl);
     if (imageUrl) {
-        preview.src = resolveAssetUrl(imageUrl);
+        preview.src = cachedImageUrl(resolveAssetUrl(imageUrl));
     } else {
         preview.removeAttribute('src');
     }

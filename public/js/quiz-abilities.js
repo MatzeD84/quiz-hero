@@ -1,3 +1,5 @@
+import { thumbnailUrl } from './thumbnail.js?v=dev';
+import { cachedImageUrl } from './image-cache.js?v=dev';
 import { abilityUseReason, abilitySymbols } from './hero-abilities.js?v=dev';
 import { openDialog, closeDialog } from './dialog.js?v=dev';
 import { normalizeAvatarUrl } from './config.js?v=dev';
@@ -50,7 +52,7 @@ export function renderAbilityControls(bar, options) {
     view.trigger.setAttribute('aria-label', options.pendingId ? 'Heldenfähigkeiten: Einsatz prüfen' : `Heldenfähigkeiten öffnen: ${ready} bereit`);
     view.dialog.querySelector('[data-ability-count]').textContent = `${ready} ${ready === 1 ? 'Heldenfähigkeit' : 'Heldenfähigkeiten'} verfügbar`;
     const hero = options.hero || {};
-    view.portrait.src = normalizeAvatarUrl(hero.url || 'images/website/avatar/quizo.png');
+    view.portrait.src = cachedImageUrl(normalizeAvatarUrl(hero.url || 'images/website/avatar/quizo.png'));
     view.dialog.querySelector('header img').src = view.portrait.src;
     view.dialog.querySelector('[data-hero-name]').textContent = hero.label || 'Dein Held';
     view.status.textContent = options.message || '';view.status.hidden = !options.message || view.dialog.open;
@@ -67,7 +69,7 @@ function update(view) {
         const card = el('button', 'hero-preview__ability' + (used ? ' hero-abilities__spent' : ''));card.type = 'button';card.disabled = used || Boolean(options.busy);card.dataset.abilityId = ability.id;
         card.setAttribute('aria-expanded', String(ability.id === selected && !used));card.setAttribute('aria-controls', 'quiz-ability-description');
         card.setAttribute('aria-label', used ? `${ability.title}: eingesetzt` : ability.title);
-        if (ability.image) { const image = el('img');image.src = normalizeAvatarUrl(ability.image);image.alt = '';image.width = 40;image.height = 40;card.append(image); }
+        if (ability.image) { const image = el('img');image.src = thumbnailUrl(normalizeAvatarUrl(ability.image));image.alt = '';image.width = 40;image.height = 40;card.append(image); }
         else { const symbol = el('span', '', abilitySymbols[ability.effect] || '✦');symbol.setAttribute('aria-hidden', 'true');card.append(symbol); }
         card.append(el('span', '', ability.title));
         card.addEventListener('click', () => { view.selected = view.selected === ability.id ? null : ability.id;update(view);Array.from(list.children).find(node => node.dataset.abilityId === ability.id)?.focus(); });list.append(card);

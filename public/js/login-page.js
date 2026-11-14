@@ -1,3 +1,4 @@
+import { thumbnailUrl } from './thumbnail.js?v=dev';
 import { createHeroPreview } from './hero-preview.js?v=dev';
 import { CONFIG, HERO_AVATARS, loadHeroAvatars } from './config.js?v=dev';
 import { initFooter } from './footer.js?v=dev';
@@ -83,7 +84,7 @@ const renderAvatarChoices = () => {
         const grid=document.createElement('div');grid.className='profile-avatar__grid';grid.setAttribute('role','group');grid.setAttribute('aria-label','Helden auswählen');group.append(grid);
         for(const avatar of avatars){
             const card=document.createElement('button');card.type='button';card.className='profile-avatar__card';card.dataset.avatarKey=avatar.key;card.setAttribute('aria-pressed',String(avatar.key===group.dataset.selectedAvatar));card.setAttribute('aria-haspopup','dialog');
-            const image=document.createElement('img');image.src=avatar.url;image.alt='';image.loading='lazy';image.width=112;image.height=112;
+            const image=document.createElement('img');image.src=thumbnailUrl(avatar.url);image.alt='';image.loading='lazy';image.width=112;image.height=112;
             const name=document.createElement('strong');name.textContent=avatar.label;
 
             card.append(image,name);card.addEventListener('click',()=>{previewGroup=group;heroPreview.open(avatar);});grid.append(card);

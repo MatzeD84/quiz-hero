@@ -1,9 +1,10 @@
+import { thumbnailUrl } from './thumbnail.js?v=dev';
 import { openDialog, closeDialog } from './dialog.js?v=dev';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls||'';if(text!==undefined)n.textContent=text;return n;};
 function artwork(item,cls){
     let url;try{url=new URL(item.image,location.href);}catch{return null;}
     if(url.origin!==location.origin||!url.pathname.startsWith('/images/'))return null;
-    const img=el('img',cls);img.src=url.href;img.alt='';img.width=256;img.height=256;img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});return img;
+    const img=el('img',cls);img.src=thumbnailUrl(url.href);img.alt='';img.width=256;img.height=256;img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});return img;
 }
 function detail(item,playable){
     const d=el('dialog','modal souvenir__dialog');d.id='souvenir-detail';d.setAttribute('aria-label',item.title);const c=el('div','modal__content');

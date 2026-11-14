@@ -295,7 +295,8 @@ export class QuizController {
         this.view.renderQuestion(question, {
             index: this.state.currentIndex + 1,
             total: this.state.currentSequence.length,
-            selectionLabel: this.state.selectionLabel
+            selectionLabel: this.state.selectionLabel,
+            nextQuestion: this.state.currentSequence[this.state.currentIndex + 1] || null
         });
         this.renderAbility();
     }

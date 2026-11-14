@@ -121,6 +121,7 @@ function admin_image_upload(bool $replace = false): void
     @chmod($target, 0644);
 
     $relativePath = sprintf('images/uploads/%s/%s', $uploadFolder, $filename);
+    thumbnail_file($relativePath);
     $replaced = 0;
     if ($replace) {
         $pdo = db();
@@ -134,6 +135,7 @@ function admin_image_upload(bool $replace = false): void
             if (!hash_equals($currentVersion, (string) ($_POST['version'] ?? ''))) {
                 $pdo->rollBack();
                 @unlink($target);
+                delete_thumbnail_files($relativePath);
                 json_response(['ok' => false, 'error' => 'Die Verwendungen wurden inzwischen geändert. Bitte neu auswählen.'], 409);
             }
             foreach (['quiz_questions' => [$questions, 'image_url'], 'quiz_categories' => [$categories, 'icon']] as $table => [$rows, $column]) {
@@ -148,6 +150,7 @@ function admin_image_upload(bool $replace = false): void
         } catch (Throwable $error) {
             if ($pdo->inTransaction()) $pdo->rollBack();
             @unlink($target);
+            delete_thumbnail_files($relativePath);
             throw $error;
         }
     }
@@ -161,6 +164,39 @@ function admin_image_upload(bool $replace = false): void
         'width' => (int) ($imageInfo[0] ?? 0),
         'height' => (int) ($imageInfo[1] ?? 0),
     ]);
+}
+
+function admin_thumbnail_regenerate(): void
+{
+    require_method('POST');
+    require_admin_csrf();
+    rate_limit('admin-thumbnail-regenerate', 40, 300);
+    $data = read_json_body();
+    $path = normalize_local_image_path((string) ($data['path'] ?? ''));
+    // Validate only this public image, not the entire catalog (which hashes all originals).
+    $source = thumbnail_source($path);
+    if (!$source) json_response(['ok' => false, 'error' => 'Bild wurde nicht gefunden.'], 404);
+    if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) json_response(['ok' => false, 'error' => 'Der Server benötigt GD mit WebP-Unterstützung.'], 503);
+    $info = @getimagesize($source);
+    if (!$info || $info[0] * $info[1] > 16000000) json_response(['ok' => false, 'error' => 'Dieses Bild kann nicht verarbeitet werden (maximal 16 Megapixel).'], 422);
+    try {
+        $file = thumbnail_file($path, true);
+        $directory = QUIZ_HERO_PUBLIC_ROOT . '/images/uploads/.thumbnails/' . hash('sha256', $path);
+        if (!$file || !is_dir($directory)) throw new RuntimeException('Thumbnail directory unavailable');
+        $generated = str_contains(str_replace('\\', '/', $file), '/.thumbnails/');
+        if (!$generated && !is_file($directory . '/' . hash_file('sha256', $source) . '-v1.webp.original')) throw new RuntimeException('Thumbnail could not be generated');
+        $revision = bin2hex(random_bytes(8));
+        $revisionFile = tempnam($directory, 'revision-');
+        if (!$revisionFile || @file_put_contents($revisionFile, $revision) === false || !@rename($revisionFile, $directory . '/revision')) {
+            if ($revisionFile) @unlink($revisionFile);
+            throw new RuntimeException('Thumbnail revision unavailable');
+        }
+        json_response(['ok' => true, 'apiVersion' => QUIZ_HERO_API_VERSION, 'revision' => $revision, 'generated' => $generated,
+            'message' => $generated ? 'Vorschaubild neu erzeugt.' : 'Vorschau geprüft: Das Original ist bereits kleiner und wird weiterhin verwendet.']);
+    } catch (Throwable $error) {
+        error_log('Manual thumbnail regeneration failed: ' . $error->getMessage());
+        json_response(['ok' => false, 'error' => 'Vorschaubild konnte nicht neu erzeugt werden. Bitte erneut versuchen.'], 500);
+    }
 }
 
 function admin_media_list(): void
@@ -204,6 +240,7 @@ function admin_media_delete(): void
         json_response(['ok' => false, 'error' => 'Bild konnte nicht geloescht werden.'], 500);
     }
 
+    delete_thumbnail_files($path);
     json_response(['ok' => true, 'apiVersion' => QUIZ_HERO_API_VERSION]);
 }
 
@@ -218,9 +255,13 @@ function list_uploaded_media(): array
     foreach([$baseDir,QUIZ_HERO_PUBLIC_ROOT.'/images/souvenirs',QUIZ_HERO_PUBLIC_ROOT.'/images/abilities'] as $scanDir) {
         if(!is_dir($scanDir))continue;
         $iterator = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($scanDir, FilesystemIterator::SKIP_DOTS)
+            new RecursiveCallbackFilterIterator(
+                new RecursiveDirectoryIterator($scanDir, FilesystemIterator::SKIP_DOTS),
+                static fn(SplFileInfo $file): bool => $file->getFilename() !== '.thumbnails'
+            )
         );
         foreach ($iterator as $file) {
+            if (str_contains(str_replace('\\', '/', $file->getPathname()), '/.thumbnails/')) continue;
             if (!$file instanceof SplFileInfo || !$file->isFile()) {
                 continue;
             }
@@ -254,12 +295,14 @@ function list_uploaded_media(): array
     $avatarPaths=array_fill_keys(array_map('normalize_local_image_path',db()->query('SELECT image_url FROM quiz_avatars WHERE deleted_at IS NULL')->fetchAll(PDO::FETCH_COLUMN)),true);
     $items=array_values(array_filter($items,static fn($item)=>!isset($avatarPaths[$item['path']])));
     usort($items, static fn(array $a, array $b): int => strcmp($a['filename'], $b['filename']));
+    persist_media_metadata();
     return $items;
 }
 
 function build_media_item(string $path, array $references, array $historical = []): ?array
 {
-    $mime = detect_mime_type($path);
+    $metadata = media_file_metadata($path);
+    $mime = $metadata['mime'] ?? '';
     if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) {
         return null;
     }
@@ -267,7 +310,6 @@ function build_media_item(string $path, array $references, array $historical = [
     if (!str_starts_with($relative, 'images/')) {
         return null;
     }
-    $info = @getimagesize($path) ?: [];
     $usage = $references[$relative] ?? [];
     $categories = array_values(array_unique(array_filter(array_map(
         static fn(array $ref): string => (string) ($ref['categoryId'] ?? ''),
@@ -285,16 +327,17 @@ function build_media_item(string $path, array $references, array $historical = [
         'filename' => basename($relative),
         'folder' => dirname($relative) === '.' ? '' : dirname($relative),
         'url' => '../' . $relative,
+        'thumbnailRevision' => thumbnail_revision($relative),
         'mimeType' => $mime,
         'size' => filesize($path) ?: 0,
         'modifiedAt' => date(DATE_ATOM, filemtime($path) ?: time()),
-        'width' => (int) ($info[0] ?? 0),
-        'height' => (int) ($info[1] ?? 0),
+        'width' => (int) ($metadata['width'] ?? 0),
+        'height' => (int) ($metadata['height'] ?? 0),
         'used' => count($usage) > 0,
         'usage' => $usage,
         'categories' => $categories,
         'tags' => $tags,
-        'version' => media_version($relative, $usage),
+        'version' => media_version($relative, $usage, $metadata['hash'] ?? ''),
         'historical' => isset($historical[$relative]),
         'deletable' => str_starts_with($relative, 'images/uploads/') && count($usage) === 0 && !isset($historical[$relative]),
     ];
@@ -340,12 +383,11 @@ function load_media_references(): array
     return $references;
 }
 
-function media_version(string $relative, array $usage): string
+function media_version(string $relative, array $usage, ?string $cachedHash = null): string
 {
-    $root = realpath(QUIZ_HERO_PUBLIC_ROOT . '/images');
-    $path = realpath(QUIZ_HERO_PUBLIC_ROOT . '/' . $relative);
-    $hash = $root !== false && $path !== false && str_starts_with($path, $root . DIRECTORY_SEPARATOR) && is_file($path)
-        ? hash_file('sha256', $path) : '';
+    if ($cachedHash !== null) return hash('sha256', $cachedHash . json_encode($usage, JSON_THROW_ON_ERROR));
+    $path = thumbnail_source($relative);
+    $hash = $path !== null ? hash_file('sha256', $path) : '';
     return hash('sha256', $hash . json_encode($usage, JSON_THROW_ON_ERROR));
 }
 

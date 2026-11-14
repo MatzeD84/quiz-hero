@@ -1,4 +1,6 @@
 ﻿// Render locally with the app's own assets and design tokens. No account data or network service.
+import { cachedImageUrl } from './image-cache.js?v=dev';
+
 export async function renderResultCard(result) {
     const theme = getComputedStyle(document.documentElement);
     const token = name => theme.getPropertyValue(name).trim();
@@ -13,7 +15,7 @@ export async function renderResultCard(result) {
             const imageUrl = new URL(result.image, document.baseURI);
             if (imageUrl.origin === location.origin) {
                 const image = new Image();
-                image.src = imageUrl.href;
+                image.src = cachedImageUrl(imageUrl.href);
                 await image.decode();
                 categoryImage = image;
             }

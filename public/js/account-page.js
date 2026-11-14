@@ -1,3 +1,4 @@
+import { thumbnailUrl } from './thumbnail.js?v=dev';
 import { createHeroPreview } from './hero-preview.js?v=dev';
 import { openDialog, closeDialog } from './dialog.js?v=dev';
 import { HERO_AVATARS, loadHeroAvatars } from './config.js?v=dev';
@@ -133,7 +134,7 @@ const openAvatarPicker = () => {
     for (const avatar of currentUser.availableAvatars || HERO_AVATARS) {
         if(!isAvatarAvailable(avatar,currentUser))continue;
         const card=document.createElement('button');card.type='button';card.className='profile-avatar__card';card.setAttribute('aria-pressed',String(avatar.key===currentKey));card.setAttribute('aria-haspopup','dialog');
-        const image=document.createElement('img');image.src=avatar.url;image.alt='';image.width=112;image.height=112;image.loading='lazy';
+        const image=document.createElement('img');image.src=thumbnailUrl(avatar.url);image.alt='';image.width=112;image.height=112;image.loading='lazy';
         const name=document.createElement('strong');name.textContent=avatar.label;
 
         card.append(image,name);

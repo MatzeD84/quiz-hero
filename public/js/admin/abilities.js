@@ -1,3 +1,5 @@
+import { thumbnailUrl } from '../thumbnail.js?v=dev';
+import { cachedImageUrl } from '../image-cache.js?v=dev';
 import { createFormGuard } from '../form-guard.js?v=dev';
 import { openDialog, closeDialog, completeDialogSave } from '../dialog.js?v=dev';
 
@@ -53,7 +55,7 @@ export function createAbilityAdmin({ api, uploadImage, setupDropzone }) {
     const guard = createFormGuard([form], status, preview);
     function preview() {
         const image = motif.querySelector('img');image.hidden = !field('image').value;
-        if (field('image').value) image.src = '../' + field('image').value;else image.removeAttribute('src');
+        if (field('image').value) image.src = cachedImageUrl('../' + field('image').value);else image.removeAttribute('src');
     }
     field('image').addEventListener('change', preview);
     setupDropzone?.({ dropzoneSelector: '#js-ability-dropzone', fileInputSelector: '#js-ability-file', onFile: async file => {
@@ -80,7 +82,7 @@ export function createAbilityAdmin({ api, uploadImage, setupDropzone }) {
         for (const row of data.heroes) {
             const button = document.createElement('button');button.type = 'button';button.className = 'profile-avatar__card hero-abilities-admin__hero-card';button.dataset.heroKey = row.avatar_key;
             button.setAttribute('aria-haspopup', 'dialog');button.setAttribute('aria-controls', dialog.id);button.setAttribute('aria-expanded', String(dialog.open && row.avatar_key === hero?.avatar_key));button.setAttribute('aria-label', `${row.label}: Held bearbeiten`);
-            const image = document.createElement('img');image.src = '../' + row.image_url;image.alt = '';image.width = 112;image.height = 112;image.loading = 'lazy';
+            const image = document.createElement('img');image.src = thumbnailUrl('../' + row.image_url);image.alt = '';image.width = 112;image.height = 112;image.loading = 'lazy';
             image.className='hero-abilities-admin__hero-image';image.classList.toggle('hero-abilities-admin__hero-image--inactive',!Number(row.enabled));
             const name = document.createElement('strong');name.textContent = row.label;
             const summary = document.createElement('span');summary.className = 'profile-avatar__state';summary.textContent = `${row.abilityIds.length===0?'Keine Fähigkeiten':row.abilityIds.length===1?'1 Fähigkeit':`${row.abilityIds.length} Fähigkeiten`}${Number(row.enabled)?'':' · Inaktiv'}`;
@@ -108,7 +110,7 @@ export function createAbilityAdmin({ api, uploadImage, setupDropzone }) {
         profileForm.reset();profileField('label').value=avatar?.label||'';profileField('kind').value=avatar?.unlock_rule==='random_drop'?'drop':avatar?.unlock_rule?'reward':'free';profileField('enabled').checked=Boolean(Number(avatar?.enabled));
         profileField('dropChance').value=(Number(avatar?.drop_chance_bp||100)/100).toLocaleString('de-DE',{maximumFractionDigits:2});updateDropSettings();
         profileField('kind').disabled=profileField('enabled').disabled=key==='hero';profileGuard.clean(profileForm);
-        const image = dialog.querySelector('header img');image.hidden = !hero;if (hero) image.src = '../' + hero.image_url;
+        const image = dialog.querySelector('header img');image.hidden = !hero;if (hero) image.src = cachedImageUrl('../' + hero.image_url);
         for (const a of data.abilities.filter(item => item.scope === 'hero')) {
             const label = document.createElement('label'), input = document.createElement('input');input.type = 'checkbox';input.name = 'abilityIds';input.value = a.id;input.checked = Boolean(hero?.abilityIds.includes(a.id));
             label.append(input, document.createTextNode(`${a.title} · ${Number(a.rounds_required)===0?'Startfähigkeit':`${a.rounds_required} ${Number(a.rounds_required)===1?'Runde':'Runden'}`}${Number(a.enabled) ? '' : ' (inaktiv)'}`));list.append(label);

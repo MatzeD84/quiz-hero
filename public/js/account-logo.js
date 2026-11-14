@@ -1,5 +1,6 @@
 import { renderAccountMenu } from './account-menu.js?v=dev';
 import { normalizeAvatarUrl } from './config.js?v=dev';
+import { cachedImageUrl } from './image-cache.js?v=dev';
 
 const STORAGE_KEY = 'quizHeroUser';
 
@@ -31,7 +32,7 @@ export const applyAccountHeaderLogo = (user = readStoredUser()) => {
         }
 
         if (profileImageUrl) {
-            image.src = resolveSiteAssetUrl(profileImageUrl);
+            image.src = cachedImageUrl(resolveSiteAssetUrl(profileImageUrl));
             image.alt = `${user?.username || user?.name || 'Account'} Profilbild`;
             image.classList.add('account-header-logo--account');
             return;

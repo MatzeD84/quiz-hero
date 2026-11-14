@@ -1,3 +1,4 @@
+import { thumbnailUrl } from './thumbnail.js?v=dev';
 import { createLoadingStatus } from './admin/loading-status.js?v=dev';
 
 export const abilitySymbols = { eliminate: '◈', shield: '◇', swap: '↻', focus: '◎', lucky: '⚓' };
@@ -15,7 +16,7 @@ export function renderAbilityUnlock(card, awards = [], heroName = 'Dein Held') {
             try {
                 const url = new URL(award.image, location.href);
                 if (url.origin === location.origin && url.pathname.startsWith('/images/')) {
-                    const image = document.createElement('img');image.className = 'souvenir-unlock__image';image.src = url.href;image.alt = '';image.width = 112;image.height = 112;image.loading = 'lazy';image.addEventListener('error', () => image.remove(), { once: true });row.append(image);
+                    const image = document.createElement('img');image.className = 'souvenir-unlock__image';image.src = thumbnailUrl(url.href);image.alt = '';image.width = 112;image.height = 112;image.loading = 'lazy';image.addEventListener('error', () => image.remove(), { once: true });row.append(image);
                 }
             } catch { /* Text remains available when a legacy image path is invalid. */ }
         }

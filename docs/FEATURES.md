@@ -1,5 +1,13 @@
 # Quiz-Hero – Funktionen im Überblick
 
+**Lokal, noch nicht veröffentlicht:** Kleine automatische WebP-Vorschauen für Mediathek-, Helden- und Belohnungsgalerien. Originale bleiben erhalten; Austausch und Löschen berücksichtigen den Vorschau-Cache. [Ablauf und Betrieb](MEDIA.md).
+
+**Lokal, noch nicht veröffentlicht:** In den Bilddetails der Mediathek lassen sich Vorschauen manuell neu erzeugen, einschließlich Profilbildern. Ein neuer Cache-Schlüssel aktualisiert die Kachel sofort; das Original bleibt unverändert. [Mediathek](MEDIA.md).
+
+**Lokal, noch nicht veröffentlicht:** Die Mediathek verwendet geladene Listen beim Reiterwechsel erneut und aktualisiert sie nach Änderungen. Zwischengespeicherte Dateieigenschaften vermeiden das ständige Einlesen aller Originale. Lokal gemessen: ca. 0,48 Sekunden für den vorbereiteten Katalog und 33–56 Millisekunden beim Reiterwechsel. [Ablauf und Messung](MEDIA.md#reiterwechsel-behobener-engpass-lokal-14112026).
+
+**Lokal, noch nicht veröffentlicht:** Nächstes Fragenbild im Hintergrund vorladen, mit Rücksicht auf Datensparmodus. Längerer Bild-Cache in Admin- und Nutzeransichten: Uploads ein Jahr, versionierte Projektbilder 30 Tage; Bildwechsel bleiben durch neue URLs aktuell. [Bild-Cache und Vorladen](MEDIA.md#bild-cache-und-vorladen-lokal-umgesetzt).
+
 Stand: 01.11.2026. Der hier beschriebene Funktionsumfang ist veröffentlicht. Die erste Version von Helden, Fähigkeiten und Heldenbelohnungen einschließlich Zufallsfunden ist vorerst abgeschlossen.
 
 | Bereich | Was bereits funktioniert | Erklärung |
