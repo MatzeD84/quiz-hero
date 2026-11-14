@@ -8,6 +8,7 @@ import { revealStatus } from './status-navigation.js?v=dev';
 import { bindResultShare } from './result-share.js?v=dev';
 import { cachedImageUrl } from './image-cache.js?v=dev';
 import { createQuestionImagePreloader } from './question-image-preload.js?v=dev';
+import { showPointsEffect, clearQuizEffect } from './quiz-effect.js?v=dev';
 
 export class QuizView {
     constructor(selectors = SELECTORS) {
@@ -46,7 +47,6 @@ export class QuizView {
             currentQuestion: document.querySelector(selectors.currentQuestion),
             totalQuestions: document.querySelector(selectors.totalQuestions),
             score: document.querySelector(selectors.score),
-            scoreChange: document.querySelector(selectors.scoreChange),
             quizHeadertext: document.querySelector(selectors.quizHeadertext),
             selectionLabel: document.querySelector(selectors.selectionLabel),
             selectionDescription: document.querySelector(selectors.selectionDescription),
@@ -394,6 +394,7 @@ export class QuizView {
     }
 
     showCategories() {
+        clearQuizEffect();
         this.imageRequest = (this.imageRequest || 0) + 1;
         this.questionImagePreloader.clear();
         document.querySelector('#js-quiz-load-status')?.remove();
@@ -422,6 +423,7 @@ export class QuizView {
     }
 
     renderQuestion(question, meta) {
+        clearQuizEffect();
         const { questionElement, questionImage, quizContent, quizHeadertext, answerButtons, nextButton } = this.elements;
         const { type, imageUrl, answers } = question;
         const questionImageContainer = questionImage?.parentElement;
@@ -528,35 +530,12 @@ export class QuizView {
         this.elements.nextButton.focus({ preventScroll: true });
     }
 
-    updateScore(score, { pointsGained } = {}) {
-        this.elements.score.textContent = `${LABELS.scorePrefix} ${score}`;
-        const change = this.elements.scoreChange;
-        if (!change) return;
-        const feedback = change.parentElement;
-        if (!Number.isFinite(pointsGained)) {
-            window.clearTimeout(this.scoreChangeTimer);
-            feedback.classList.remove('quiz__score-feedback--show-change');
-            change.classList.remove('quiz__score-change--visible', 'quiz__score-change--gained', 'quiz__score-change--none');
-            change.textContent = '';
-            change.removeAttribute('aria-label');
-            return;
-        }
+    showPoints(points) {
+        showPointsEffect(points);
+    }
 
-        window.clearTimeout(this.scoreChangeTimer);
-        change.classList.remove('quiz__score-change--visible', 'quiz__score-change--gained', 'quiz__score-change--none');
-        change.textContent = pointsGained > 0 ? `+${pointsGained}` : '0';
-        change.setAttribute('aria-label', pointsGained > 0
-            ? `${pointsGained} ${pointsGained === 1 ? 'Punkt' : 'Punkte'} erhalten`
-            : 'Keine Punkte erhalten');
-        change.classList.add(pointsGained > 0 ? 'quiz__score-change--gained' : 'quiz__score-change--none');
-        feedback.classList.remove('quiz__score-feedback--show-change');
-        void change.offsetWidth;
-        feedback.classList.add('quiz__score-feedback--show-change');
-        change.classList.add('quiz__score-change--visible');
-        this.scoreChangeTimer = window.setTimeout(() => {
-            feedback.classList.remove('quiz__score-feedback--show-change');
-            change.classList.remove('quiz__score-change--visible');
-        }, 1000);
+    updateScore(score) {
+        this.elements.score.textContent = `${LABELS.scorePrefix} ${score}`;
     }
 
     updateQuestionCountButtons(maxAvailable) {

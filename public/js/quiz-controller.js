@@ -401,6 +401,7 @@ export class QuizController {
                 this.view.renderBackgroundKnowledge('');
             }
             this.view.lockAnswers();
+            this.view.showPoints?.(pointsGained);
         }
         this.renderAbility();
     }

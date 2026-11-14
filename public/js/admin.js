@@ -950,13 +950,10 @@ function setAdminTab(tab, options = {}) {
     }
 }
 
-function updateImageState() {
-    const imageUrl = $('#js-admin-image').value.trim();
-    $('#js-admin-type').value = imageUrl ? 'image' : 'text';
-    const previewWrap = $('#js-admin-image-preview-wrap');
-    const preview = $('#js-admin-image-preview');
-    $('#js-admin-image-filename').textContent = imageUrl ? fileNameFromPath(imageUrl) : 'Noch kein Bild ausgewählt';
-    $('#js-admin-image-path').textContent = imageUrl || '—';
+function showImageInfo(imageUrl, { pendingFile = null, category = false } = {}) {
+    $('#js-admin-image-filename').textContent = imageUrl ? fileNameFromPath(imageUrl) : (pendingFile?.name || 'Noch kein Bild ausgewählt');
+    $('#js-admin-image-path').textContent = imageUrl || (pendingFile ? 'Noch nicht gespeichert' : '—');
+    $('#js-admin-image-info-hint code').textContent = category ? 'images/uploads/categories/<kategorie>/' : 'images/uploads/<kategorie>/';
     const mediaLink = $('#js-admin-image-media-link');
     mediaLink.hidden = !imageUrl;
     if (imageUrl) {
@@ -964,6 +961,14 @@ function updateImageState() {
         destination.searchParams.set('media', imageUrl);
         mediaLink.href = destination.href;
     } else mediaLink.removeAttribute('href');
+    openDialog($('#js-admin-image-info-modal'));
+}
+
+function updateImageState() {
+    const imageUrl = $('#js-admin-image').value.trim();
+    $('#js-admin-type').value = imageUrl ? 'image' : 'text';
+    const previewWrap = $('#js-admin-image-preview-wrap');
+    const preview = $('#js-admin-image-preview');
     previewWrap.classList.toggle('u-hidden', !imageUrl);
     if (imageUrl) {
         preview.src = cachedImageUrl(resolveAssetUrl(imageUrl));
@@ -979,8 +984,6 @@ function updateCategoryImageState() {
     const preview = $('#js-admin-category-image-preview');
 
     const previewUrl = imageUrl ? resolveAssetUrl(imageUrl) : pendingCategoryPreviewUrl;
-    $('#js-admin-category-image-filename').textContent = imageUrl ? fileNameFromPath(imageUrl) : (pendingCategoryImageFile?.name || '');
-    $('#js-admin-category-image-path').textContent = imageUrl || (pendingCategoryImageFile ? 'Noch nicht gespeichert' : '');
     dropzone.classList.toggle('u-hidden', Boolean(previewUrl));
     previewWrap.classList.toggle('u-hidden', !previewUrl);
     if (previewUrl) {
@@ -1373,7 +1376,8 @@ function closeImportExample() {
 
 async function init() {
     const imageInfo = $('#js-admin-image-info-modal');
-    $('#js-admin-image-info').addEventListener('click', () => { updateImageState(); openDialog(imageInfo); });
+    $('#js-admin-image-info').addEventListener('click', () => showImageInfo($('#js-admin-image').value.trim()));
+    $('#js-admin-category-image-info').addEventListener('click', () => showImageInfo($('#js-admin-category-icon').value.trim(), { pendingFile: pendingCategoryImageFile, category: true }));
     imageInfo.querySelector('.modal__close-button').addEventListener('click', () => closeDialog(imageInfo));
     imageInfo.addEventListener('click', event => { if (event.target === imageInfo) closeDialog(imageInfo); });
     $('#js-admin-category').addEventListener('change', () => {

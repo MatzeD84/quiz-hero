@@ -51,7 +51,7 @@ Die Mediathek verwaltet Bilddateien. Regeln, Namen und Verfügbarkeit von Helden
 
 Uploads unterstützen PNG, JPG und WebP bis 6 MB. Profilbilder sollten quadratisch sein. Die gemeinsame Kartenansicht zeigt Motive übersichtlich; der Bildaustausch wird ausdrücklich gespeichert.
 
-Lokal ergänzt am 14.11.2026: Im Frageneditor zeigt das Info-Icon neben „Bild zur Frage“ Dateiname, Pfad und Uploadhinweise im Dialog. „In der Mediathek ansehen“ öffnet einen neuen Tab mit dem ausgewählten Bild. Dadurch bleiben ungespeicherte Eingaben der Frage erhalten. Der direkte Bildaufruf benötigt die normale Adminanmeldung; ist das Bild nicht mehr vorhanden, erscheint eine Meldung.
+Lokal ergänzt am 14.11.2026: Neben „Bild zur Frage“ und „Kategorie-Bild“ zeigt dasselbe Info-Icon Dateiname, Pfad und die jeweils passenden Uploadhinweise im gemeinsamen Standarddialog. Unter dem Kategoriebild entfällt der bisherige Informationskasten. „In der Mediathek ansehen“ öffnet einen neuen Tab mit dem ausgewählten Bild; ungespeicherte Formulareingaben bleiben erhalten. Bei noch nicht hochgeladenen Kategoriebildern steht „Noch nicht gespeichert“, ohne Mediathek-Link. Der direkte Bildaufruf benötigt die normale Adminanmeldung; ist das Bild nicht mehr vorhanden, erscheint eine Meldung. Gemeinsamer Dialog und Wechsel zwischen Frage-/Kategorieinformationen lokal im Browser geprüft; 65 Frontend-Tests und BEM-Prüfung bestanden. Noch nicht veröffentlicht.
 
 ## Was passiert bei Änderungen an Helden?
 

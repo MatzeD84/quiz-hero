@@ -1,5 +1,13 @@
 # Quiz-Hero – Funktionen im Überblick
 
+**Lokal zur Erprobung, noch nicht veröffentlicht:** Nach dem endgültigen Ergebnis einer Frage werden die gewonnenen Punkte für 0,9 Sekunden mittig eingeblendet, einschließlich **+0**. Große weiße Zahlen auf einer kompakten Fläche bleiben auch über detailreichen Fragenbildern lesbar: dunkelgrün wie die richtige Antwort bei Punkten, dunkelgrau bei **+0**. Der Effekt entspricht der Fähigkeitsanimation; ein erster Fehlversuch mit weiterer Chance löst ihn noch nicht aus. Die tatsächlichen Punkte einschließlich Heldenfähigkeiten werden übernommen. Reduzierte Bewegung wird berücksichtigt. Der Punktestand im Quiz-Header aktualisiert sich direkt und ohne zusätzliche Animation.
+
+**Lokal zur Erprobung, noch nicht veröffentlicht:** Schlanke Fähigkeitsleiste mit sofortigem Einsatz per Klick, violetten Sprechblasen für Hover/Tastaturfokus und kurzer Symbolanimation nach bestätigtem Erfolg. Die das dezente graue **Info-Icon**-Übersicht zeigt Erklärungen und Einsatzbuttons direkt; reduzierte Bewegung wird berücksichtigt. Nur aktuell einsetzbare, noch nicht verbrauchte Fähigkeiten stehen in der Leiste und im Quiz-Modal. [Heldenfähigkeiten](Heldenfähigkeit.md).
+
+**Lokal, noch nicht veröffentlicht:** Der Feedback-Container mit Schwierigkeit und Punktehinweis steht im Quiz jetzt über dem Fragetext, auch bei Fragen mit Bild.
+
+**Lokal, noch nicht veröffentlicht:** Kategoriebilder verwenden wie Fragenbilder das Info-Icon mit gemeinsamem Bildinformationen-Dialog und direktem Mediathek-Link. Dateiname und Pfad nehmen im Kategorieformular keinen zusätzlichen Platz mehr ein. [Mediathek](MEDIA.md).
+
 **Lokal, noch nicht veröffentlicht:** Kleine automatische WebP-Vorschauen für Mediathek-, Helden- und Belohnungsgalerien. Originale bleiben erhalten; Austausch und Löschen berücksichtigen den Vorschau-Cache. [Ablauf und Betrieb](MEDIA.md).
 
 **Lokal, noch nicht veröffentlicht:** In den Bilddetails der Mediathek lassen sich Vorschauen manuell neu erzeugen, einschließlich Profilbildern. Ein neuer Cache-Schlüssel aktualisiert die Kachel sofort; das Original bleibt unverändert. [Mediathek](MEDIA.md).

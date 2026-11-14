@@ -9,68 +9,6 @@
 .quiz__score {
     font-variant-numeric: tabular-nums;
     margin: 0;
-    opacity: 1;
-    transition: opacity var(--duration-feedback) var(--easing-standard);
-}
-
-.quiz__score-change {
-    align-items: center;
-    bottom: 0;
-    display: flex;
-    font-size: var(--text-18);
-    font-weight: var(--font-weight-bold);
-    justify-content: flex-end;
-    left: 0;
-    opacity: 0;
-    pointer-events: none;
-    position: absolute;
-    right: 0;
-    top: 0;
-}
-
-.quiz__score-feedback--show-change .quiz__score {
-    opacity: 0;
-}
-
-.quiz__score-change--gained {
-    color: var(--color-success);
-}
-
-.quiz__score-change--none {
-    color: var(--color-danger);
-}
-
-.quiz__score-change--visible {
-    animation: score-change-feedback var(--duration-score) var(--easing-standard)-out;
-}
-
-@keyframes score-change-feedback {
-    0% {
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    80% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .quiz__score {
-        transition: none;
-    }
-
-    .quiz__score-change--visible {
-        animation: none;
-        opacity: 1;
-    }
 }
 
 .quiz__score-container {

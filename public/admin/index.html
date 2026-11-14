@@ -181,7 +181,7 @@
                         <label>Beschreibung <input id="js-admin-category-description" type="text"></label>
                         <label>SEO-Text <textarea id="js-admin-category-seo"></textarea></label>
                         <section class="admin-image-field">
-                            <h3>Kategorie-Bild</h3>
+                            <div class="admin-image-field__heading"><h3>Kategorie-Bild</h3><button id="js-admin-category-image-info" class="admin-image-field__info" type="button" aria-label="Informationen zum Kategoriebild" aria-haspopup="dialog" aria-controls="js-admin-image-info-modal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div>
                             <input id="js-admin-category-icon" type="hidden">
                             <div id="js-admin-category-image-dropzone" class="admin-dropzone" role="button" tabindex="0">
                                 <strong>Bild hier ablegen oder auswählen</strong>
@@ -191,16 +191,6 @@
                             <div class="admin-image-field__preview admin-image-field__preview--compact u-hidden" id="js-admin-category-image-preview-wrap">
                                 <img id="js-admin-category-image-preview" alt="Kategorie-Bildvorschau" loading="lazy">
                                 <button id="js-admin-category-image-remove" class="admin-image-field__remove" type="button" aria-label="Kategorie-Bild entfernen">×</button>
-                                <dl class="admin-image-field__meta">
-                                    <div>
-                                        <dt>Dateiname</dt>
-                                        <dd id="js-admin-category-image-filename"></dd>
-                                    </div>
-                                    <div>
-                                        <dt>Pfad</dt>
-                                        <dd id="js-admin-category-image-path"></dd>
-                                    </div>
-                                </dl>
                             </div>
                         </section>
                         <label><input id="js-admin-category-enabled" type="checkbox" checked> Aktiv</label>
@@ -381,7 +371,7 @@
             <div class="modal__close"><button class="modal__close-button icon-button" type="button" aria-label="Dialog schließen"></button></div>
             <h2 id="js-admin-image-info-title" class="modal__headline">Bildinformationen</h2>
             <dl class="admin-image-field__meta"><div><dt>Dateiname</dt><dd id="js-admin-image-filename"></dd></div><div><dt>Pfad</dt><dd id="js-admin-image-path"></dd></div></dl>
-            <p class="admin-form__hint">Neue Uploads werden unter <code>images/uploads/&lt;kategorie&gt;/</code> gespeichert. JPG, PNG oder WebP bis 6 MB.</p>
+            <p id="js-admin-image-info-hint" class="admin-form__hint">Neue Uploads werden unter <code>images/uploads/&lt;kategorie&gt;/</code> gespeichert. JPG, PNG oder WebP bis 6 MB.</p>
             <a id="js-admin-image-media-link" class="passport__link" target="_blank" rel="noopener" hidden>In der Mediathek ansehen (neuer Tab)</a>
         </div>
     </dialog>

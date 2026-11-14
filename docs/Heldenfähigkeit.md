@@ -26,7 +26,15 @@ Scharfblick und Glücksanker lassen sich auf derselben Frage nicht mit einer wei
 
 In Registrierung und Konto zeigt die Heldenvorstellung ausschließlich Startfähigkeiten und bereits persönlich erlernte Fähigkeiten. Noch gesperrte Fähigkeiten bleiben verborgen. Ohne verfügbare Fähigkeit erklärt ein kurzer Hinweis, dass Fähigkeiten im Spiel freigeschaltet werden.
 
-Im Quiz erscheint eine dezente **Hilfe**-Aktion mit Heldenbild und Anzahl, sobald eine Fähigkeit tatsächlich einsetzbar ist. Im Dialog wählt man eine Fähigkeit, liest ihre Erklärung und bestätigt **Jetzt einsetzen**. Verbrauchte Fähigkeiten werden ausgegraut. Ist nichts einsetzbar, verschwindet die Hilfe-Aktion. Der Rundenabschluss benennt ausdrücklich den Helden, der etwas gelernt hat, etwa „Burgo hat zwei neue Heldenfähigkeiten erlernt“.
+**Lokal zur Erprobung, noch nicht veröffentlicht (14.11.2026):** Im Quiz erscheinen die gerade einsetzbaren Fähigkeiten als schlanke, rahmenlose Aktionen mit kleinem rundem Bild und Namen. Ein Klick setzt die Fähigkeit **sofort** ein; eine weitere Bestätigung entfällt. Bei Hover oder Tastaturfokus erklärt eine violette Sprechblase die Wirkung; Escape schließt sie. Auf Mobile öffnet das **Info-Icon** die Übersicht mit sofort sichtbaren Erklärungen und Einsatzbuttons. Dort steht auch die Anzahl verfügbarer Fähigkeiten. Leiste und Übersicht zeigen ausschließlich aktuell einsetzbare Fähigkeiten. Verbrauchte oder momentan nicht einsetzbare Fähigkeiten werden ausgeblendet; die Anzahl zählt nur die verfügbaren Fähigkeiten. Ohne verfügbare Fähigkeit verschwindet die Leiste. Die Aktionen können auf kleinen Bildschirmen umbrechen und behalten mindestens 44 Pixel hohe Klickflächen.
+
+Nach bestätigtem Einsatz erscheint das Fähigkeitssymbol für rund 0,9 Sekunden mittig im Bildschirm; der Hintergrund wird kurz sanft abgedunkelt und leicht unscharf. Bei Fehlern oder unklarem Ergebnis gibt es keine Erfolgsanimation. Bei reduzierter Bewegung erscheint das Symbol kurz ohne Zoom, Abdunklung oder Unschärfe. Der Effekt endet automatisch und verschiebt den Tastaturfokus nicht.
+
+Punkte verwenden lokal denselben Effekt: Nach einer endgültig beantworteten Frage erscheint der tatsächliche Gewinn als **+5**, **+1** oder **+0**. Nach dem ersten Fehlversuch bleibt diese große Einblendung aus, solange eine zweite Chance besteht. Schutzschild, Scharfblick und der Glücksanker-Trostpunkt werden berücksichtigt. Beide Einblendungen teilen sich eine Darstellung und überlagern sich nicht. Lokal geprüft: 68 Frontend-Tests bestanden; zentrierte Darstellung, Dauer, +0 und automatisches Ausblenden im Browser geprüft.
+
+Fehlt nach einem Verbindungsproblem die Bestätigung vom Server, bleibt derselbe Einsatz durch erneutes Anklicken der Fähigkeit oder **Einsatz erneut prüfen** in der Übersicht überprüfbar. Es wird keine zusätzliche Fähigkeit verbraucht. Während einer laufenden Aktion sind weitere Einsätze gesperrt. Lokal wurden Direktklick, Doppelklickschutz, Tooltip mit Hover/Fokus/Escape, Fehler-/Wiederholungsfall, Animationsende sowie Mobile mit reduzierter Bewegung im Browser geprüft; alle 65 Frontend-Tests sowie CSS- und BEM-Prüfungen bestanden.
+
+Der Rundenabschluss benennt ausdrücklich den Helden, der etwas gelernt hat. Auf Production bleibt bis zum nächsten Deployment die bisherige Hilfe-Aktion bestehen.
 
 ## Im Admin pflegen
 

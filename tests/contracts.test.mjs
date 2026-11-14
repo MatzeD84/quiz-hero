@@ -129,16 +129,18 @@ test('hero reward builder clearly distinguishes cumulative and single-round cond
     const round=avatarRewardSummary({...rule,period:'round',difficulty:'medium',attempts:'any',withoutHelp:false},'Rom');assert.match(round,/innerhalb einer einzigen Questrunde/);assert.match(round,/schwere Fragen in der Kategorie „Rom“/);assert.match(round,/ersten oder zweiten Versuch/);assert.match(round,/Heldenfähigkeiten erlaubt/);
 });
 
-test('quiz ability dialog hides unmet prerequisites while retaining spent abilities and uncertain retries', () => {
+test('quiz ability dialog shows only usable unspent abilities and preserves uncertain retries', () => {
     const abilities=[{id:'eye',effect:'eliminate'},{id:'shield',effect:'shield'},{id:'swap',effect:'swap'}];
     const options={abilities,question:{id:1},attempts:0,used:{}};
     const ids=extra=>abilityDialogItems({...options,...extra}).map(a=>a.id);
     assert.deepEqual(ids({}),['swap']);
     assert.deepEqual(ids({attempts:1}),['eye','shield']);
-    assert.deepEqual(ids({attempts:1,used:{swap:true}}),['eye','shield','swap']);
+    assert.deepEqual(ids({attempts:1,used:{swap:true}}),['eye','shield']);
     assert.deepEqual(ids({pendingId:'eye',attempts:1}),['eye']);
+    assert.deepEqual(ids({pendingId:'eye',attempts:1,used:{eye:true}}),[]);
+    assert.deepEqual(ids({attempts:1,used:{eye:true,shield:true,swap:true}}),[]);
     assert.deepEqual(ids({question:{answeredCorrectly:true}}),[]);
-    assert.deepEqual(ids({question:{answeredCorrectly:true},used:{eye:true}}),['eye']);
+    assert.deepEqual(ids({question:{answeredCorrectly:true},used:{eye:true}}),[]);
     assert.deepEqual(ids({question:{id:1},abilities:[{id:'swap',effect:'swap',swapAvailableIds:[]}]}),[]);
 });
 

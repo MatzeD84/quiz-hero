@@ -136,12 +136,32 @@
 }
 
 .hero-abilities__bar:not([hidden]) { position: relative; display: grid; gap: var(--space-8); margin-block: var(--space-12); }
-.hero-abilities__entry:not([hidden]) { display: flex; align-items: center; gap: var(--space-8); width: fit-content; max-width: 100%; min-height: var(--control-size-touch); padding: var(--space-4) 0; border: 0; background: none; color: var(--color-link); font: inherit; font-size: var(--text-14); cursor: pointer; text-align: start; }
-.hero-abilities__entry img { width: 28px; height: 28px; flex-shrink: 0; object-fit: contain; filter: var(--filter-sepia); }
-.hero-abilities__count { min-width: 0; color: var(--color-text-muted); font-size: var(--text-12); }
+.hero-abilities__toolbar:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); min-width: 0; }
+.hero-abilities__quick { display: contents; }
+.hero-abilities__action { display: inline-flex; align-items: center; gap: var(--space-8); min-height: var(--control-size-touch); max-width: 100%; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text); font: inherit; font-size: var(--text-14); text-align: start; cursor: pointer; transition: var(--transition-interactive); }
+.hero-abilities__action span { overflow-wrap: anywhere; }
+.hero-abilities__action img { box-sizing: border-box; width: 32px; height: 32px; padding: var(--space-2); border: var(--border-width-thin) var(--border-style) var(--color-border-strong); border-radius: var(--radius-circle); flex-shrink: 0; object-fit: contain; }
+.hero-abilities__more { flex-shrink: 0; min-width: var(--control-size-touch); min-height: var(--control-size-touch); padding: var(--space-4); border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text-muted); font: inherit; font-size: var(--text-20); font-weight: var(--font-weight-semibold); cursor: pointer; transition: var(--transition-interactive); }
+.hero-abilities__title { margin: 0; font-family: var(--font-body); font-size: var(--text-14); font-weight: var(--font-weight-semibold); letter-spacing: normal; color: var(--color-text); }
+.hero-abilities__overview-body p { margin: 0; font-size: var(--text-14); overflow-wrap: anywhere; }
+.hero-abilities__overview-body .btn { width: fit-content; min-height: var(--control-size-touch); padding: var(--space-8) var(--space-16); font-size: var(--text-14); }
+.hero-abilities__overview { display: grid; gap: var(--space-12); }
+.hero-abilities__overview-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-12); padding: var(--space-12); border: var(--border-subtle); border-color: color-mix(in srgb, var(--color-difficulty-hero) 25%, var(--color-surface)); border-radius: var(--radius-sm); background: var(--color-surface); }
+.hero-abilities__overview-card > img { width: var(--control-size-touch); height: var(--control-size-touch); object-fit: contain; }
+.hero-abilities__overview-body { display: grid; gap: var(--space-8); min-width: 0; }
 @media (hover: hover) and (pointer: fine) {
-    .hero-abilities__entry:not(:disabled):hover .hero-abilities__entry-label { text-decoration: underline; }
+    .hero-abilities__action:not(:disabled):hover { color: var(--color-difficulty-hero); }
+    .hero-abilities__more:not(:disabled):hover { background: var(--color-surface-muted); }
 }
 .hero-abilities__spent img { filter: var(--filter-sepia); }
 .hero-abilities__status { margin: 0; font-size: var(--text-14); }
 .hero-preview__description .btn { margin-top: var(--space-12); }
+
+.hero-abilities__tooltip { --ability-tooltip-arrow: 50%; }
+.hero-abilities__tooltip:not([hidden]) { position: fixed; z-index: var(--z-modal); box-sizing: border-box; width: max-content; max-width: min(280px, calc(100vw - var(--space-32))); padding: var(--space-12); border-radius: var(--radius-md); background: var(--color-difficulty-hero); color: var(--color-on-difficulty); box-shadow: var(--shadow-modal-base); font-size: var(--text-12); line-height: var(--line-height-body); overflow-wrap: anywhere; transition: opacity var(--duration-160) var(--easing-standard); }
+.hero-abilities__tooltip strong { display: block; margin-bottom: var(--space-4); font-size: var(--text-14); font-weight: var(--font-weight-semibold); }
+.hero-abilities__tooltip p { margin: 0; }
+.hero-abilities__tooltip::after { content: ''; position: absolute; width: var(--space-12); height: var(--space-12); left: var(--ability-tooltip-arrow); bottom: calc(var(--space-12) / -2); background: var(--color-difficulty-hero); transform: translateX(-50%) rotate(45deg); }
+.hero-abilities__tooltip--below::after { bottom: auto; top: calc(var(--space-12) / -2); }
+
+.hero-abilities__more svg { display: block; margin: auto; width: var(--space-24); height: var(--space-24); fill: none; stroke: currentColor; stroke-width: var(--border-width-strong); }
