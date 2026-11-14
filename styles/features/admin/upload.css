@@ -73,6 +73,41 @@
     position: relative;
 }
 
+.admin-image-field__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.admin-image-field__heading h3 {
+    margin: 0;
+}
+
+.admin-image-field__info {
+    display: grid;
+    place-items: center;
+    width: var(--control-size-touch);
+    height: var(--control-size-touch);
+    padding: var(--space-8);
+    border: none;
+    border-radius: var(--radius-circle);
+    background: transparent;
+    color: var(--color-link);
+    cursor: pointer;
+}
+
+.admin-image-field__info:not(:disabled):hover {
+    background: var(--color-surface-muted);
+}
+
+.admin-image-field__info svg {
+    width: var(--space-24);
+    height: var(--space-24);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--border-width-strong);
+}
+
 .admin-image-field__preview--compact {
     justify-self: start;
     min-height: 96px;

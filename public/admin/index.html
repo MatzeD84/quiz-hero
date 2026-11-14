@@ -91,24 +91,22 @@
                         <label>Kategorie* <select id="js-admin-category" required></select></label>
                         <fieldset class="world-choices">
                             <legend>Quizwelten</legend>
-                            <p id="js-admin-inherited-worlds" class="admin-form__hint"></p>
-                            <p class="admin-form__hint">Quizwelten aus der Kategorie sind angekreuzt und gesperrt. Weitere Quizwelten kannst du hier zusätzlich auswählen.</p>
                             <div id="js-admin-question-worlds" class="world-choices__list"></div>
                         </fieldset>
                         <label>Frage* <textarea id="js-admin-question" required></textarea></label>
                         <div class="admin-form__answers">
-                            <label>Antwort 1* <input class="js-admin-answer" name="answer-1" type="text" required></label>
-                            <label>Antwort 2* <input class="js-admin-answer" name="answer-2" type="text" required></label>
-                            <label>Antwort 3* <input class="js-admin-answer" name="answer-3" type="text" required></label>
-                            <label>Antwort 4* <input class="js-admin-answer" name="answer-4" type="text" required></label>
+                            <div class="admin-answer"><label for="js-admin-answer-1">Antwort 1*</label><div class="admin-answer__field"><input id="js-admin-answer-1" class="js-admin-answer" name="answer-1" type="text" required><button type="button" class="admin-answer__mark" data-correct-answer="0" aria-label="Antwort 1 als richtig markieren" aria-pressed="false"><span aria-hidden="true">×</span></button></div></div>
+                            <div class="admin-answer"><label for="js-admin-answer-2">Antwort 2*</label><div class="admin-answer__field"><input id="js-admin-answer-2" class="js-admin-answer" name="answer-2" type="text" required><button type="button" class="admin-answer__mark" data-correct-answer="1" aria-label="Antwort 2 als richtig markieren" aria-pressed="false"><span aria-hidden="true">×</span></button></div></div>
+                            <div class="admin-answer"><label for="js-admin-answer-3">Antwort 3*</label><div class="admin-answer__field"><input id="js-admin-answer-3" class="js-admin-answer" name="answer-3" type="text" required><button type="button" class="admin-answer__mark" data-correct-answer="2" aria-label="Antwort 3 als richtig markieren" aria-pressed="false"><span aria-hidden="true">×</span></button></div></div>
+                            <div class="admin-answer"><label for="js-admin-answer-4">Antwort 4*</label><div class="admin-answer__field"><input id="js-admin-answer-4" class="js-admin-answer" name="answer-4" type="text" required><button type="button" class="admin-answer__mark" data-correct-answer="3" aria-label="Antwort 4 als richtig markieren" aria-pressed="false"><span aria-hidden="true">×</span></button></div></div>
                         </div>
                         <div class="admin-form__question-settings">
-                            <label>Richtige Antwort* <select id="js-admin-correct" required><option value="0">Antwort 1</option><option value="1">Antwort 2</option><option value="2">Antwort 3</option><option value="3">Antwort 4</option></select></label>
-                            <label>Schwierigkeit* <select id="js-admin-difficulty" required><option value="easy">Easy</option><option value="medium">Medium</option><option value="hero">Hero</option></select></label>
+                            <label>Richtige Antwort* <input id="js-admin-correct-display" class="admin-form__correct-display" type="text" readonly disabled data-save-ignore="true" aria-describedby="js-admin-correct-hint"><input id="js-admin-correct" type="hidden" value="0"><span id="js-admin-correct-hint" class="admin-form__hint">Mit dem Haken im Antwortfeld auswählen.</span></label>
+                            <div class="admin-form__difficulty"><span id="js-admin-difficulty-label">Schwierigkeit*</span><input id="js-admin-difficulty" type="hidden" value="easy"><div class="difficulty-picker" role="radiogroup" aria-labelledby="js-admin-difficulty-label" data-level="easy"><label class="difficulty-picker__option"><input type="radio" name="difficulty-choice" value="easy" data-save-ignore="true" checked><span class="difficulty-picker__label">Einfach</span></label><label class="difficulty-picker__option"><input type="radio" name="difficulty-choice" value="medium" data-save-ignore="true"><span class="difficulty-picker__label">Schwer</span></label><label class="difficulty-picker__option"><input type="radio" name="difficulty-choice" value="hero" data-save-ignore="true"><span class="difficulty-picker__label">Hero</span></label></div></div>
                         </div>
                         <input id="js-admin-type" type="hidden" value="text">
                         <section class="admin-image-field">
-                            <h3>Bild zur Frage</h3>
+                            <div class="admin-image-field__heading"><h3>Bild zur Frage</h3><button id="js-admin-image-info" class="admin-image-field__info" type="button" aria-label="Informationen zum Fragebild" aria-haspopup="dialog" aria-controls="js-admin-image-info-modal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div>
                             <input id="js-admin-image" type="hidden">
                             <div id="js-admin-image-dropzone" class="admin-dropzone" role="button" tabindex="0">
                                 <strong>Bild hier ablegen oder auswählen</strong>
@@ -118,18 +116,7 @@
                             <div class="admin-image-field__preview u-hidden" id="js-admin-image-preview-wrap">
                                 <img id="js-admin-image-preview" alt="Bildvorschau" loading="lazy">
                                 <button id="js-admin-image-remove" class="admin-image-field__remove" type="button" aria-label="Bild entfernen">×</button>
-                                <dl class="admin-image-field__meta">
-                                    <div>
-                                        <dt>Dateiname</dt>
-                                        <dd id="js-admin-image-filename"></dd>
-                                    </div>
-                                    <div>
-                                        <dt>Pfad</dt>
-                                        <dd id="js-admin-image-path"></dd>
-                                    </div>
-                                </dl>
                             </div>
-                            <p class="admin-form__hint">Das Bild wird automatisch unter <code>images/uploads/&lt;kategorie&gt;/</code> gespeichert.</p>
                         </section>
                         <div class="tag-picker" id="js-admin-tag-picker">
                             <label for="js-admin-tag-entry">Tags</label>
@@ -147,7 +134,6 @@
                         <label>Bildbeschreibung (ohne die Lösung vorwegzunehmen)<input id="js-admin-image-alt" maxlength="500" aria-describedby="js-admin-image-alt-hint"></label>
                         <p id="js-admin-image-alt-hint" class="admin-form__hint">Optional: Ohne eigenen Text verwendet das Quiz weiterhin die allgemeine Standardbeschreibung; die SEO-Seite verwendet den Fragetext als Fallback.</p>
                         <label>Quellen-URL<input id="js-admin-source" type="url" maxlength="1000" placeholder="https://…"></label>
-                        <label>Prüfdatum<input id="js-admin-reviewed-at" type="date"></label>
                         <p>Nur tatsächlich geprüfte Angaben eintragen. Eine KI-Markierung ersetzt keine fachliche Prüfung.</p></fieldset>
                         <input id="js-admin-sort" type="hidden" value="100">
                         <label><input id="js-admin-active" type="checkbox" checked> Aktiv</label>
@@ -388,6 +374,15 @@
                 <button id="js-admin-category-delete-cancel" class="account-action-link" type="button">Abbrechen</button>
                 <button id="js-admin-category-delete-confirm" class="account-action-link account-action-link--danger" type="button">Kategorie löschen</button>
             </div>
+        </div>
+    </dialog>
+    <dialog id="js-admin-image-info-modal" class="modal u-hidden" aria-labelledby="js-admin-image-info-title">
+        <div class="modal__content">
+            <div class="modal__close"><button class="modal__close-button icon-button" type="button" aria-label="Dialog schließen"></button></div>
+            <h2 id="js-admin-image-info-title" class="modal__headline">Bildinformationen</h2>
+            <dl class="admin-image-field__meta"><div><dt>Dateiname</dt><dd id="js-admin-image-filename"></dd></div><div><dt>Pfad</dt><dd id="js-admin-image-path"></dd></div></dl>
+            <p class="admin-form__hint">Neue Uploads werden unter <code>images/uploads/&lt;kategorie&gt;/</code> gespeichert. JPG, PNG oder WebP bis 6 MB.</p>
+            <a id="js-admin-image-media-link" class="passport__link" target="_blank" rel="noopener" hidden>In der Mediathek ansehen (neuer Tab)</a>
         </div>
     </dialog>
     <script type="module" src="../js/admin.js?v=dev"></script>

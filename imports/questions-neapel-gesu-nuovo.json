@@ -1,0 +1,261 @@
+{
+  "questions": [
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welche Kirche in Neapel zeigt dieses Foto?",
+      "answers": [
+        "Gesù Nuovo",
+        "Santa Chiara",
+        "San Domenico Maggiore",
+        "San Lorenzo Maggiore"
+      ],
+      "correct": 0,
+      "difficulty": "easy",
+      "tags": [
+        "Religion",
+        "Sehenswürdigkeit"
+      ],
+      "imageUrl": "",
+      "imageAlt": "Neapel, Gesù Nuovo, Gesamtansicht der Quaderfassade",
+      "backgroundKnowledge": "",
+      "sourceUrl": "https://neapeltipps.de/gesu-nuovo.html",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welche geometrische Form prägt die vorspringenden Steinquader an der Fassade von Gesù Nuovo?",
+      "answers": [
+        "Halbkugeln",
+        "Pyramiden",
+        "Zylinder",
+        "Kegel"
+      ],
+      "correct": 1,
+      "difficulty": "easy",
+      "tags": [
+        "Architektur"
+      ],
+      "imageUrl": "",
+      "imageAlt": "Neapel, Gesù Nuovo, Nahaufnahme der pyramidenförmigen Fassadenquader",
+      "backgroundKnowledge": "",
+      "sourceUrl": "https://neapeltipps.de/gesu-nuovo.html",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welche Funktion hatte der Vorgängerbau der Kirche Gesù Nuovo ursprünglich?",
+      "answers": [
+        "Kloster",
+        "Rathaus",
+        "Adelspalast",
+        "Theater"
+      ],
+      "correct": 2,
+      "difficulty": "easy",
+      "tags": [
+        "Geschichte",
+        "Architektur"
+      ],
+      "imageUrl": "",
+      "imageAlt": "",
+      "backgroundKnowledge": "Die heutige Kirchenfassade stammt vom früheren Palazzo Sanseverino.",
+      "sourceUrl": "https://neapeltipps.de/gesu-nuovo.html",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welcher Kunststil prägt die prunkvolle Innenausstattung von Gesù Nuovo?",
+      "answers": [
+        "Romanik",
+        "Gotik",
+        "Klassizismus",
+        "Barock"
+      ],
+      "correct": 3,
+      "difficulty": "easy",
+      "tags": [
+        "Architektur",
+        "Kunst"
+      ],
+      "imageUrl": "",
+      "imageAlt": "Neapel, Gesù Nuovo, reich geschmückter Innenraum",
+      "backgroundKnowledge": "",
+      "sourceUrl": "https://www.neapel-stadt.de/neapel-sehenswuerdigkeiten/neapel-kirchen/neapel-kirche-gesu-nuovo/",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welcher Adelsfamilie gehörte der Palast, aus dem die Kirche Gesù Nuovo hervorging?",
+      "answers": [
+        "Sanseverino",
+        "Medici",
+        "Farnese",
+        "Este"
+      ],
+      "correct": 0,
+      "difficulty": "medium",
+      "tags": [
+        "Geschichte"
+      ],
+      "imageUrl": "",
+      "imageAlt": "",
+      "backgroundKnowledge": "",
+      "sourceUrl": "https://www.neapel-stadt.de/neapel-sehenswuerdigkeiten/neapel-kirchen/neapel-kirche-gesu-nuovo/",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welcher Orden erwarb 1584 den Palast für den Bau der Kirche Gesù Nuovo?",
+      "answers": [
+        "Dominikaner",
+        "Jesuiten",
+        "Benediktiner",
+        "Kartäuser"
+      ],
+      "correct": 1,
+      "difficulty": "medium",
+      "tags": [
+        "Religion",
+        "Geschichte"
+      ],
+      "imageUrl": "",
+      "imageAlt": "",
+      "backgroundKnowledge": "Beim Umbau blieben unter anderem die Außenfassade und die Portale des Palastes erhalten.",
+      "sourceUrl": "https://www.neapel-stadt.de/neapel-sehenswuerdigkeiten/neapel-kirchen/neapel-kirche-gesu-nuovo/",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welche Basilika liegt der Kirche Gesù Nuovo gegenüber?",
+      "answers": [
+        "San Paolo Maggiore",
+        "San Domenico Maggiore",
+        "Santa Chiara",
+        "San Lorenzo Maggiore"
+      ],
+      "correct": 2,
+      "difficulty": "medium",
+      "tags": [
+        "Religion",
+        "Sehenswürdigkeit"
+      ],
+      "imageUrl": "",
+      "imageAlt": "Neapel, Piazza del Gesù Nuovo, Blick von Gesù Nuovo auf Santa Chiara",
+      "backgroundKnowledge": "",
+      "sourceUrl": "https://www.neapel-stadt.de/neapel-sehenswuerdigkeiten/neapel-kirchen/neapel-kirche-gesu-nuovo/",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Wer schuf das Fresko „Die Vertreibung des Heliodor aus dem Tempel“ in Gesù Nuovo?",
+      "answers": [
+        "Luca Giordano",
+        "Mattia Preti",
+        "Jusepe de Ribera",
+        "Francesco Solimena"
+      ],
+      "correct": 3,
+      "difficulty": "medium",
+      "tags": [
+        "Kunst"
+      ],
+      "imageUrl": "",
+      "imageAlt": "Neapel, Gesù Nuovo, vollständiges Heliodor-Fresko über dem Eingang",
+      "backgroundKnowledge": "Das Fresko befindet sich an der Innenseite der Eingangswand.",
+      "sourceUrl": "https://www.neapel-stadt.de/neapel-sehenswuerdigkeiten/neapel-kirchen/neapel-kirche-gesu-nuovo/",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Welche Szene zeigt das große Fresko an der Innenseite der Eingangswand von Gesù Nuovo?",
+      "answers": [
+        "Die Vertreibung des Heliodor aus dem Tempel",
+        "Die Bekehrung des Paulus",
+        "Die Befreiung des Petrus aus dem Gefängnis",
+        "Die Steinigung des Stephanus"
+      ],
+      "correct": 0,
+      "difficulty": "hero",
+      "tags": [
+        "Kunst",
+        "Religion"
+      ],
+      "imageUrl": "",
+      "imageAlt": "Neapel, Gesù Nuovo, Heliodor-Fresko mit erkennbarer Handlung",
+      "backgroundKnowledge": "",
+      "sourceUrl": "https://www.neapel-stadt.de/neapel-sehenswuerdigkeiten/neapel-kirchen/neapel-kirche-gesu-nuovo/",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    },
+    {
+      "categoryId": "neapel",
+      "worldIds": [],
+      "question": "Aus welchem Jahr stammt Solimenas Heliodor-Fresko in Gesù Nuovo?",
+      "answers": [
+        "1625",
+        "1725",
+        "1775",
+        "1825"
+      ],
+      "correct": 1,
+      "difficulty": "hero",
+      "tags": [
+        "Kunst",
+        "Geschichte"
+      ],
+      "imageUrl": "",
+      "imageAlt": "",
+      "backgroundKnowledge": "",
+      "sourceUrl": "https://www.neapel-stadt.de/neapel-sehenswuerdigkeiten/neapel-kirchen/neapel-kirche-gesu-nuovo/",
+      "reviewedBy": "",
+      "reviewedAt": "",
+      "sortOrder": 100,
+      "active": false,
+      "reviewed": false
+    }
+  ]
+}

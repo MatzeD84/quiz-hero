@@ -15,9 +15,13 @@ import { createAbilityAdmin } from './admin/abilities.js?v=dev';
 import { categoryWorldRemovalImpact } from './admin/world-impact.js?v=dev';
 import { renderQuestionWorldChoices, selectedDirectQuestionWorlds } from './admin/question-world-choices.js?v=dev';
 import { questionFilterOptions, questionMatchesWorld } from './admin/question-filters.js?v=dev';
+import { createCorrectAnswerPicker } from './admin/correct-answer-picker.js?v=dev';
+import { createDifficultyPicker } from './admin/difficulty-picker.js?v=dev';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
+const correctAnswerPicker = createCorrectAnswerPicker($('.admin-form__answers'), $('#js-admin-correct'), $('#js-admin-correct-display'));
+const difficultyPicker = createDifficultyPicker($('.difficulty-picker'), $('#js-admin-difficulty'));
 const dirtyStatus = document.createElement('p');
 dirtyStatus.setAttribute('role', 'status');
 document.querySelector('#js-admin-status').after(dirtyStatus);
@@ -27,6 +31,8 @@ const withSeoDeploymentNotice = message => `${message} ${SEO_DEPLOYMENT_NOTICE}`
 const formGuard = createFormGuard(guardedForms, dirtyStatus, () => {
     clearPendingCategoryImage(); updateImageState(); updateCategoryImageState(); tagPicker.render();
     renderQuestionWorlds(selectedDirectQuestionWorlds($('#js-admin-question-worlds')));
+    correctAnswerPicker.sync();
+    difficultyPicker.sync();
 });
 let savingForm = false;
 const submitForm = async (form, action) => {
@@ -42,7 +48,7 @@ document.addEventListener('click', event => {
     if (savingForm && target) { event.preventDefault(); event.stopImmediatePropagation(); return; }
     // Same-panel jump links only scroll; they cannot discard an edited form.
     if (target?.matches('[data-ability-jump]')) return;
-    if (!target || target.closest('#js-admin-question-form, #js-admin-category-form, #js-admin-world-form')) return;
+    if (!target || target.closest('#js-admin-question-form, #js-admin-category-form, #js-admin-world-form') || target.closest('#js-admin-image-media-link')) return;
     if (target.matches('[data-admin-tab], [data-media-tab], #js-admin-logout, #js-admin-new-category, a') || target.closest('#js-admin-question-list, #js-admin-media-detail, #js-admin-feedback-panel')) {
         if (!avatarAdmin.confirmLeave()) { event.preventDefault(); event.stopImmediatePropagation(); return; }
         if (!souvenirAdmin.confirmLeave()) { event.preventDefault(); event.stopImmediatePropagation(); return; }
@@ -173,6 +179,7 @@ let pendingCategoryPreviewUrl = '';
 let mediaItems = [];
 let activeMediaKind = 'images';
 let selectedMediaPath = '';
+let pendingMediaPath = new URLSearchParams(window.location.search).get('media') || '';
 let pendingMediaPreviewUrl = '';
 let pendingMediaUploadFile = null;
 let pendingImportQuestions = [];
@@ -221,6 +228,7 @@ async function loadData() {
     const selected = visible.find(question => String(question.id) === String(selectedQuestionId));
     showFilteredQuestion(selected || visible[0]);
     acceptedQuestionFilters = readQuestionFilters();
+    if (pendingMediaPath) setAdminTab('media');
 }
 
 async function loadMedia(kind=activeMediaKind) {
@@ -231,6 +239,16 @@ async function loadMedia(kind=activeMediaKind) {
         mediaItems = (data.media || []).filter(item=>(item.mediaKind||'images')===activeMediaKind);
         $('#js-admin-media-panel .admin-section-heading h2').textContent=activeMediaKind==='souvenirs'?'Souvenir-Bilder':activeMediaKind==='abilities'?'Heldenfähigkeiten':'Mediathek';
         renderMediaFilters();
+        if (pendingMediaPath && activeMediaKind === 'images') {
+            const target = pendingMediaPath.replace(/^\/+/, '');
+            pendingMediaPath = '';
+            const item = mediaItems.find(item => item.path.replace(/^\/+/, '') === target);
+            clearMediaFilters();
+            if (item) {
+                selectedMediaPath = item.path;
+                $('#js-admin-media-search').value = item.path;
+            } else setStatus('Das Bild wurde in der Mediathek nicht gefunden.', 'info');
+        }
         renderMedia();
 }
 
@@ -284,10 +302,6 @@ function renderWorldChoices(ids, selector) {
 function renderQuestionWorlds(ids) {
     const category = categories.find(item => item.id === $('#js-admin-category').value);
     renderQuestionWorldChoices($('#js-admin-question-worlds'), worlds, ids, category?.worldIds || [], category?.title || '');
-    const inherited = (category?.worldIds || []).map(id => worlds.find(world => world.id === id)?.title || id);
-    $('#js-admin-inherited-worlds').textContent = inherited.length
-        ? `${inherited.join(', ')} · über Kategorie ${category.title}`
-        : 'Keine Quizwelt über die Kategorie zugeordnet.';
 }
 
 function questionWorldSummary(question) {
@@ -922,8 +936,15 @@ function updateImageState() {
     $('#js-admin-type').value = imageUrl ? 'image' : 'text';
     const previewWrap = $('#js-admin-image-preview-wrap');
     const preview = $('#js-admin-image-preview');
-    $('#js-admin-image-filename').textContent = fileNameFromPath(imageUrl);
-    $('#js-admin-image-path').textContent = imageUrl;
+    $('#js-admin-image-filename').textContent = imageUrl ? fileNameFromPath(imageUrl) : 'Noch kein Bild ausgewählt';
+    $('#js-admin-image-path').textContent = imageUrl || '—';
+    const mediaLink = $('#js-admin-image-media-link');
+    mediaLink.hidden = !imageUrl;
+    if (imageUrl) {
+        const destination = new URL(window.location.pathname, window.location.origin);
+        destination.searchParams.set('media', imageUrl);
+        mediaLink.href = destination.href;
+    } else mediaLink.removeAttribute('href');
     previewWrap.classList.toggle('u-hidden', !imageUrl);
     if (imageUrl) {
         preview.src = resolveAssetUrl(imageUrl);
@@ -1108,7 +1129,9 @@ function fillQuestion(question = {}, { focus = true } = {}) {
     $('#js-admin-question').value = question.question || '';
     $$('.js-admin-answer').forEach((input, index) => { input.value = question.answers?.[index] || ''; });
     $('#js-admin-correct').value = String(question.correct ?? 0);
+    correctAnswerPicker.sync();
     $('#js-admin-difficulty').value = question.difficulty || 'easy';
+    difficultyPicker.sync();
     $('#js-admin-image').value = question.imageUrl || '';
     $('#js-admin-type').value = question.imageUrl ? 'image' : 'text';
     $('#js-admin-image-file').value = '';
@@ -1118,7 +1141,7 @@ function fillQuestion(question = {}, { focus = true } = {}) {
     $('#js-admin-image-alt').value = question.imageAlt || '';
     $('#js-admin-source').value = question.sourceUrl || '';
     $('#js-admin-question-form').dataset.reviewedBy = question.reviewedBy || '';
-    $('#js-admin-reviewed-at').value = question.reviewedAt || '';
+    $('#js-admin-question-form').dataset.reviewedAt = question.reviewedAt || '';
     $('#js-admin-sort').value = question.sortOrder ?? 100;
     $('#js-admin-active').checked = question.active !== false;
     $('#js-admin-reviewed').checked = question.reviewed === true;
@@ -1199,7 +1222,7 @@ function collectQuestion() {
         imageAlt: $('#js-admin-image-alt').value,
         sourceUrl: $('#js-admin-source').value,
         reviewedBy: $('#js-admin-question-form').dataset.reviewedBy || '',
-        reviewedAt: $('#js-admin-reviewed-at').value,
+        reviewedAt: $('#js-admin-question-form').dataset.reviewedAt || '',
         sortOrder: Number($('#js-admin-sort').value || 100),
         active: $('#js-admin-active').checked,
         reviewed: $('#js-admin-reviewed').checked
@@ -1330,6 +1353,10 @@ function closeImportExample() {
 
 
 async function init() {
+    const imageInfo = $('#js-admin-image-info-modal');
+    $('#js-admin-image-info').addEventListener('click', () => { updateImageState(); openDialog(imageInfo); });
+    imageInfo.querySelector('.modal__close-button').addEventListener('click', () => closeDialog(imageInfo));
+    imageInfo.addEventListener('click', event => { if (event.target === imageInfo) closeDialog(imageInfo); });
     $('#js-admin-category').addEventListener('change', () => {
         const direct = selectedDirectQuestionWorlds($('#js-admin-question-worlds'));
         renderQuestionWorlds(direct);
