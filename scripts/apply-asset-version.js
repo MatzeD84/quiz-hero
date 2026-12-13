@@ -15,7 +15,7 @@ const files = [
     'login.html',
     'account.html',
     'reisepass.html',
-    'souvenirs.html',
+    'souvenirs.html', 'farben.html',
     '404.html',
     'admin/index.html',
     'js/config.js',

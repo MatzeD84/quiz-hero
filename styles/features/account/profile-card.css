@@ -46,7 +46,7 @@
 }
 
 .account-profile-card {
-    background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--color-on-primary) 12%, transparent), transparent 65%), linear-gradient(120deg, var(--color-difficulty-hero), color-mix(in srgb, var(--color-difficulty-hero) 75%, var(--color-text)));
+    background: var(--color-difficulty-hero);
     color: var(--color-on-primary);
     border: none;
     border-radius: var(--radius-md);

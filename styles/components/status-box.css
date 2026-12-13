@@ -7,25 +7,21 @@
 }
 
 .user-panel__status:not(:empty) {
-    border: var(--border-input);
     margin-bottom: var(--space-16);
 }
 
 .user-panel__status[data-status="info"]:not(:empty) {
-    background: var(--color-surface);
-    border-color: var(--color-link);
+    background: var(--color-highlight);
     color: var(--color-link);
 }
 
 .user-panel__status[data-status="success"]:not(:empty) {
-    background: var(--color-surface);
-    border-color: var(--color-success);
+    background: var(--color-answer-correct-bg);
     color: var(--color-success);
 }
 
 .user-panel__status[data-status="error"]:not(:empty) {
-    background: var(--color-surface);
-    border-color: var(--color-danger);
+    background: var(--color-answer-incorrect-bg);
     color: var(--color-danger);
 }
 

@@ -5,7 +5,7 @@
 .souvenir__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-16); margin-top: var(--space-16); }
 .souvenir__card { display: grid; grid-template-columns: 112px minmax(0,1fr); align-items: center; gap: var(--space-16); padding: var(--space-20); border: var(--border-subtle); border-radius: var(--radius-md); background: var(--color-surface); min-width: 0; }
 .souvenir__image { width: 112px; height: auto; aspect-ratio: 1; object-fit: contain; }
-.souvenir__card--progress { background: color-mix(in srgb, var(--color-border-strong) 8%, var(--color-surface)); }
+.souvenir__card--progress { background: var(--color-page); }
 .souvenir__card--hero { background: var(--color-hero-surface); }
 .souvenir__card--hero .souvenir__eyebrow { color: var(--color-difficulty-hero); }
 .souvenir__card--progress .souvenir__image { filter: var(--filter-sepia); }

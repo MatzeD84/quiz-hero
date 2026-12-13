@@ -146,7 +146,7 @@
 .hero-abilities__overview-body p { margin: 0; font-size: var(--text-14); overflow-wrap: anywhere; }
 .hero-abilities__overview-body .btn { width: fit-content; min-height: var(--control-size-touch); padding: var(--space-8) var(--space-16); font-size: var(--text-14); }
 .hero-abilities__overview { display: grid; gap: var(--space-12); }
-.hero-abilities__overview-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-12); padding: var(--space-12); border: var(--border-subtle); border-color: color-mix(in srgb, var(--color-difficulty-hero) 25%, var(--color-surface)); border-radius: var(--radius-sm); background: var(--color-surface); }
+.hero-abilities__overview-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-12); padding: var(--space-12); border: var(--border-subtle); border-color: var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
 .hero-abilities__overview-card > img { width: var(--control-size-touch); height: var(--control-size-touch); object-fit: contain; }
 .hero-abilities__overview-body { display: grid; gap: var(--space-8); min-width: 0; }
 @media (hover: hover) and (pointer: fine) {

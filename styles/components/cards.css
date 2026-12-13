@@ -77,7 +77,7 @@
 
 .category-card {
     overflow: hidden;
-    border: var(--border-subtle);
+    border: none;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
 }
@@ -142,7 +142,6 @@
     color: var(--color-link);
     font-size: var(--text-12);
     font-weight: var(--font-weight-bold);
-    box-shadow: var(--shadow-badge);
 }
 
 .tag-card {
@@ -150,7 +149,8 @@
     grid-template-columns: 76px 1fr;
     align-items: center;
     border-radius: var(--radius-md);
-    border: var(--border-subtle);
+    border: none;
+    box-shadow: var(--shadow-card);
     padding: var(--space-12);
     gap: var(--space-16);
 }

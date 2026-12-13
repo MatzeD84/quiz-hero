@@ -1,5 +1,15 @@
 # Quiz-Hero – Funktionen im Überblick
 
+**Lokal vorbereitet** – Die Buchstaben A bis D und die Antwortsymbole im Quiz stehen auf kreisrunden Flächen.
+
+**Lokal vorbereitet** – Vor dem Quiz zeigt ein großes Titelbild unter dem Header die gewählte Kategorie oder das Thema. Die vier Rundengrößen stehen auf Smartphones in zwei Reihen. Ein Tipp auf die gewünschte Anzahl startet die Runde.
+
+**Lokal vorbereitet** – Kategorie- und Themenkarten sowie die Quizrunde haben einen dezenten Schatten ohne Rahmen. Die Antwortfelder behalten ihre Umrandung. Nach der Antwort hebt sich „Weiter“ als breite Hauptaktion vom kleineren Feedback-Link ab. Statusmeldungen verwenden getönte Flächen.
+
+**Lokal vorbereitet** – Quizfragen erscheinen in Source Sans 3 mit 18 px und halbfetter Schrift. Lange Fragen verteilen sich gleichmäßiger auf die Zeilen. Zwischen den Antworten liegen 12 px, zwischen den Inhaltsblöcken 16 px.
+
+**Lokal vorbereitet** – „Farben“ im Footer zeigt die neun Grundfarben, fünf hellen Flächen und zwei Schattenstärken aus dem aktuellen Stylesheet. Die Flächen für einfache, schwere und Hero-Fragen sowie richtige und falsche Antworten mischen jeweils 8 % der zugehörigen Grundfarbe mit 92 % Weiß. Ändert sich die Grundfarbe, passt sich die Fläche automatisch an.
+
 **Veröffentlicht am 14.11.2026:** Nach dem endgültigen Ergebnis einer Frage werden die gewonnenen Punkte für 0,9 Sekunden mittig eingeblendet, einschließlich **+0**. Große weiße Zahlen auf einer kompakten Fläche bleiben auch über detailreichen Fragenbildern lesbar: dunkelgrün wie die richtige Antwort bei Punkten, dunkelgrau bei **+0**. Der Effekt entspricht der Fähigkeitsanimation; ein erster Fehlversuch mit weiterer Chance löst ihn noch nicht aus. Die tatsächlichen Punkte einschließlich Heldenfähigkeiten werden übernommen. Reduzierte Bewegung wird berücksichtigt. Der Punktestand im Quiz-Header aktualisiert sich direkt und ohne zusätzliche Animation.
 
 **Veröffentlicht am 14.11.2026:** Schlanke Fähigkeitsleiste mit sofortigem Einsatz per Klick, violetten Sprechblasen für Hover/Tastaturfokus und kurzer Symbolanimation nach bestätigtem Erfolg. Die das dezente graue **Info-Icon**-Übersicht zeigt Erklärungen und Einsatzbuttons direkt; reduzierte Bewegung wird berücksichtigt. Nur aktuell einsetzbare, noch nicht verbrauchte Fähigkeiten stehen in der Leiste und im Quiz-Modal. [Heldenfähigkeiten](Heldenfähigkeit.md).

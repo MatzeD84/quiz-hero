@@ -37,7 +37,7 @@
     display: grid;
     place-items: center;
     height: 30px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-circle);
     background: var(--color-surface-muted);
     color: var(--color-link);
     font-size: var(--text-12);
@@ -96,7 +96,6 @@
 
 @media (max-width: 600px) {
     .btn--quiz-answer {
-        font-weight: var(--font-weight-regular);
         font-size: var(--text-16);
         min-height: 50px;
         padding: var(--space-8) var(--space-12);
@@ -112,6 +111,5 @@
 @media (max-width: 600px) {
     .quiz__answer {
         grid-template-columns: 1fr;
-        gap: var(--space-8);
     }
 }

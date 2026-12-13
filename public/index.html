@@ -72,20 +72,20 @@
             </header>
             <div class="question-count__meta">
                 <div class="question-count__selection-wrapper">
-                    <h3 id="js-selection-label" class="question-count__selection"></h3>
+                    <h2 id="js-selection-label" class="question-count__selection"></h2>
                     <p id="js-selection-description" class="question-count__description category-card__description"></p>
                 </div>
                     <img id="js-selection-icon" class="question-count__icon u-hidden" alt="" width="1536" height="1024" loading="lazy">
             </div>
             <div class="question-count__options">
-                <button class="js-question-count-btn btn btn--question-count" data-count="5">5 Fragen</button>
-                <button class="js-question-count-btn btn btn--question-count" data-count="10">10 Fragen</button>
-                <button class="js-question-count-btn btn btn--question-count" data-count="25">25 Fragen</button>
-                <button class="js-question-count-btn btn btn--question-count" data-count="all">Alle Fragen</button>
+                <button class="js-question-count-btn btn btn--question-count" data-count="5"><span class="question-count__number">5</span> Fragen</button>
+                <button class="js-question-count-btn btn btn--question-count" data-count="10"><span class="question-count__number">10</span> Fragen</button>
+                <button class="js-question-count-btn btn btn--question-count" data-count="25"><span class="question-count__number">25</span> Fragen</button>
+                <button class="js-question-count-btn btn btn--question-count" data-count="all"><span class="question-count__number">Alle</span> Fragen</button>
             </div>
             <div>
                 <button id="js-back-to-category-page" class="question-count__back" type="button">
-                    <small class="question-count__back-text">zurück</small>
+                    <small class="question-count__back-text"><span aria-hidden="true">←</span> Zurück zur Übersicht</small>
                 </button>
             </div>
         </section>
@@ -212,7 +212,8 @@
                 © <span class="js-footer-year"><!-- JS generiert --></span> Quiz-Hero. Alle Rechte vorbehalten.
                 <a href="#" class="js-footer-modal-link" data-footer-modal-url="content/impressum.html">Impressum</a> |
                 <a href="#" class="js-footer-modal-link" data-footer-modal-url="content/datenschutz.html">Datenschutz</a> |
-                <a href="#" class="js-footer-modal-link" data-footer-modal-url="content/cookies.html">Cookies</a>
+                <a href="#" class="js-footer-modal-link" data-footer-modal-url="content/cookies.html">Cookies</a> |
+                <a href="/farben.html">Farben</a>
             </small>
         </p>
     </footer>

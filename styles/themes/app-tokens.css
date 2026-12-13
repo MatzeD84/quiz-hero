@@ -1,62 +1,67 @@
-/* Single application palette and color-dependent borders and shadows. No token overrides or layout selectors. */
+﻿/* Grundfarben */
 :root {
-    --color-backdrop: rgb(0 0 0 / 65%);
-    --color-accent: #136c83;
-    --color-border: #dce5ef;
-    --color-border-strong: #777;
-    --color-danger: #ab302d;
-    --color-danger-text: #8f2d2d;
-    --color-difficulty-hero: #804398;
-    --color-difficulty-easy: var(--color-text);
-    --color-difficulty-medium: var(--color-accent);
-    --color-on-difficulty: var(--color-white);
-    --color-link: #156c80;
-    --color-notice: #f1c40f;
-    --color-on-primary: #fff;
-    --color-page: #f4f7fb;
-    --color-primary: #147b86;
-    --color-strong: #324c68;
-    --color-success: #17634b;
-    --color-points-zero-bg: #333;
-    --color-surface: #fff;
-    --color-surface-muted: #edf3f8;
     --color-text: #172d46;
     --color-text-muted: #5c6d82;
+    --color-accent: #136c83;
+    --color-difficulty-hero: #804398;
+    --color-success: #155238;
+    --color-danger: #9a2a28;
+    --color-points-zero-bg: var(--color-text);
+    --color-surface: #fff;
+    --color-page: #f4f7fb;
+    --color-border: #c1d0df;
+
+    /* Gemeinsame helle Flächen */
+    --color-difficulty-easy-surface: color-mix(in srgb, var(--color-difficulty-easy) 8%, var(--color-white));
+    --color-difficulty-medium-surface: color-mix(in srgb, var(--color-difficulty-medium) 8%, var(--color-white));
+    --color-hero-surface: color-mix(in srgb, var(--color-difficulty-hero) 8%, var(--color-white));
+    --color-answer-correct-bg: color-mix(in srgb, var(--color-success) 8%, var(--color-white));
+    --color-answer-incorrect-bg: color-mix(in srgb, var(--color-danger) 8%, var(--color-white));
+    --color-backdrop: color-mix(in srgb, var(--color-text) 65%, transparent);
+
+    /* Rollen bleiben unabhängig von der Anzahl der Farbtöne. */
+    --color-difficulty-easy: var(--color-text);
+    --color-difficulty-medium: var(--color-accent);
+    --color-highlight: var(--color-difficulty-medium-surface);
+    --color-on-difficulty: var(--color-surface);
+    --color-on-primary: var(--color-surface);
+    --color-white: var(--color-surface);
+    --color-link: var(--color-accent);
+    --color-progress: var(--color-accent);
+    --color-focus: var(--color-accent);
+    --color-input-focus: var(--color-accent);
+    --color-input-border: var(--color-border);
+    --color-border-strong: var(--color-text-muted);
+    --color-strong: var(--color-text);
     --color-text-secondary: var(--color-text);
-    --color-white: #fff;
-    --border-input: var(--border-width-thin) var(--border-style) #aabed0;
-    --border-inverse: var(--border-width-strong) var(--border-style) var(--color-surface);
-    --border-panel: var(--border-width-thin) var(--border-style) var(--color-border);
+    --color-surface-muted: var(--color-page);
+    --color-answer-hover-bg: var(--color-highlight);
+    --color-badge-bg: var(--color-highlight);
+    --color-answer-correct-border: var(--color-success);
+    --color-answer-correct-text: var(--color-success);
+    --color-answer-incorrect-border: var(--color-danger);
+    --color-answer-incorrect-text: var(--color-danger);
+    --color-overlay: var(--color-backdrop);
+
     --border-subtle: var(--border-width-thin) var(--border-style) var(--color-border);
+    --border-panel: var(--border-subtle);
+    --border-input: var(--border-subtle);
+    --border-inverse: var(--border-width-strong) var(--border-style) var(--color-surface);
+
+    /* Zwei Schattenstärken */
+    --shadow-card: 0 3px 8px color-mix(in srgb, var(--color-text) 5%, transparent);
+    --shadow-modal: 0 14px 30px color-mix(in srgb, var(--color-text) 16%, transparent);
+    --shadow-avatar: var(--shadow-card);
+    --shadow-badge: var(--shadow-card);
+    --shadow-shell: var(--shadow-card);
+    --shadow-quiz: var(--shadow-card);
+    --shadow-tab: var(--shadow-card);
+    --shadow-card-hover: var(--shadow-modal);
+    --shadow-modal-base: var(--shadow-modal);
+
+    /* Auswahlrahmen und durchgehende Hintergrundfläche */
     --ring-avatar-selected: 0 0 0 var(--border-width-focus) var(--color-link);
-    --shadow-avatar: 0 8px 22px color-mix(in srgb, var(--color-link) 16%, transparent);
-    --shadow-bleed-accent: 0 0 0 100vmax var(--color-accent);
     --shadow-bleed-muted: 0 0 0 100vmax var(--color-surface-muted);
-    --shadow-modal-base: 0 24px 70px color-mix(in srgb, var(--color-text) 28%, transparent);
-    --shadow-shell: 0 12px 40px #17365708;
-    --color-answer-correct-bg: #e3f2e7;
-    --color-answer-correct-border: #6eab81;
-    --color-answer-correct-text: #155238;
-    --color-answer-hover-bg: #eaf5fa;
-    --color-answer-incorrect-bg: #fcebea;
-    --color-answer-incorrect-border: #d9918b;
-    --color-answer-incorrect-text: #9a2a28;
-    --color-badge-bg: #d9f3f0;
-    --color-focus: #136c83;
-    --color-highlight: #cbf1ec;
-    --color-hero-surface: color-mix(in srgb, var(--color-difficulty-hero) 9%, var(--color-surface));
-    --color-difficulty-easy-surface: color-mix(in srgb, var(--color-difficulty-easy) 9%, var(--color-surface));
-    --color-difficulty-medium-surface: color-mix(in srgb, var(--color-difficulty-medium) 9%, var(--color-surface));
-    --color-input-border: #c1d0df;
-    --color-input-focus: #397b99;
-    --color-overlay: #112c48d9;
-    --color-progress: #19798b;
-    --shadow-badge: 0 2px 10px #0001;
-    --shadow-card: 0 3px 8px #17365703;
-    --shadow-card-hover: 0 14px 30px #17365710;
     --shadow-list-selected: inset 0 0 0 var(--border-width-thin) var(--color-input-focus);
     --shadow-hero-selected: inset 0 0 0 var(--border-width-thin) var(--color-difficulty-hero);
-    --shadow-modal: 0 30px 100px #102e4b33;
-    --shadow-quiz: 0 12px 48px #17365706;
-    --shadow-tab: 0 2px 5px #1736570a;
 }

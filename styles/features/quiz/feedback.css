@@ -32,8 +32,8 @@
 .quiz__feedback-container--hint {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-8);
-    margin: 0 0 var(--space-16);
+    gap: var(--space-4) var(--space-8);
+    margin: 0 0 var(--space-12);
     padding: 0;
     background: none;
     color: var(--color-text-muted);
@@ -57,7 +57,7 @@
     background: var(--color-difficulty-easy);
     color: var(--color-on-difficulty);
     font-size: var(--text-12);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     line-height: var(--line-height-body);
 }
 

@@ -83,7 +83,7 @@
 
 .profile-avatar__reward-tag {
     padding: var(--space-4) var(--space-8);
-    border: var(--border-width-thin) var(--border-style) color-mix(in srgb, var(--color-difficulty-hero) 25%, var(--color-border));
+    border: var(--border-width-thin) var(--border-style) var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--color-hero-surface);
     color: var(--color-difficulty-hero);
@@ -113,7 +113,7 @@
 .hero-preview__header h2 { margin: 0; overflow-wrap: anywhere; }
 .hero-preview__hint { margin: 0; font-size: var(--text-14); }
 .hero-preview__abilities:not([hidden]) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-8); }
-.hero-preview__ability { display: grid; justify-items: center; align-content: start; gap: var(--space-4); min-width: 0; padding: var(--space-8) var(--space-4); border: var(--border-width-thin) var(--border-style) color-mix(in srgb, var(--color-difficulty-hero) 25%, var(--color-border)); border-radius: var(--radius-sm); background: transparent; color: var(--color-text); font: inherit; font-size: var(--text-12); font-weight: var(--font-weight-semibold); text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.hero-preview__ability { display: grid; justify-items: center; align-content: start; gap: var(--space-4); min-width: 0; padding: var(--space-8) var(--space-4); border: var(--border-width-thin) var(--border-style) var(--color-border); border-radius: var(--radius-sm); background: transparent; color: var(--color-text); font: inherit; font-size: var(--text-12); font-weight: var(--font-weight-semibold); text-align: center; overflow-wrap: anywhere; cursor: pointer; }
 .hero-preview__ability img { width: 40px; height: 40px; object-fit: contain; }
 .hero-preview__ability[aria-expanded='true'] { background: var(--color-surface); border-color: var(--color-difficulty-hero); }
 .hero-preview__description { padding: var(--space-12) var(--space-16); border: var(--border-width-thin) var(--border-style) var(--color-difficulty-hero); border-radius: var(--radius-sm); background: var(--color-surface); overflow-wrap: anywhere; }

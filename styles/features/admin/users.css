@@ -19,7 +19,7 @@
 }
 
 .admin-user-card__avatar {
-    background: color-mix(in srgb, var(--color-link) 7%, var(--color-white));
+    background: var(--color-page);
     border: var(--border-subtle);
     border-radius: var(--radius-circle);
     height: 56px;
@@ -55,7 +55,7 @@
 }
 
 .admin-user-card__meta span {
-    background: color-mix(in srgb, var(--color-link) 7%, var(--color-white));
+    background: var(--color-page);
     border: var(--border-subtle);
     color: var(--color-text-muted);
     font-size: var(--text-12);

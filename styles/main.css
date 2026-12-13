@@ -62,3 +62,4 @@
 
 @import "./features/hero-abilities.css";
 @import './features/quiz/effect.css';
+@import './components/palette.css';

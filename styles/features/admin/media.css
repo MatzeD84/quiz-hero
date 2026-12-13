@@ -87,18 +87,18 @@
 }
 
 .admin-media-card:focus-visible, .admin-media-card--active {
-    border-color: color-mix(in srgb, var(--color-link) 45%, transparent);
+    border-color: var(--color-accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .admin-media-card:hover {
-        border-color: color-mix(in srgb, var(--color-link) 45%, transparent);
+        border-color: var(--color-accent);
     }
 }
 
 .admin-media-card img {
     aspect-ratio: 4 / 3;
-    background: color-mix(in srgb, var(--color-link) 6%, var(--color-white));
+    background: var(--color-page);
     object-fit: contain;
     width: 100%;
 }

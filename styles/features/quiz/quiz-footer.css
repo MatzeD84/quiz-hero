@@ -24,7 +24,7 @@
 }
 
 .background-knowledge {
-    margin-top: var(--space-20);
+    margin-top: var(--space-16);
     text-align: left;
 }
 
@@ -33,9 +33,9 @@
     border-radius: var(--radius-md);
     background: var(--color-surface-muted);
     color: var(--color-text-muted);
-    line-height: 1.65;
+    line-height: var(--line-height-body);
 }
 
-.quiz__footer {
-    margin-top: var(--space-12);
+.quiz__footer:has(.btn--next:not(.u-hidden)) {
+    margin-top: var(--space-16);
 }

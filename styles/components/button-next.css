@@ -1,6 +1,8 @@
 .btn--next {
     padding: var(--space-12) var(--space-20);
-    max-width: max-content;
+    width: 100%;
+    max-width: 22rem;
+    font-weight: var(--font-weight-bold);
     background-color: var(--color-text);
     transition: var(--transition-interactive);
     border-radius: var(--radius-md);

@@ -138,7 +138,8 @@ const buildPageShell = ({ title, description, canonicalPath, body, extraHead = '
                 &copy; <span class="js-footer-year">${year}</span> Quiz-Hero. Alle Rechte vorbehalten.
                 <a href="#" class="js-footer-modal-link" data-footer-modal-url="../content/impressum.html">Impressum</a> |
                 <a href="#" class="js-footer-modal-link" data-footer-modal-url="../content/datenschutz.html">Datenschutz</a> |
-                <a href="#" class="js-footer-modal-link" data-footer-modal-url="../content/cookies.html">Cookies</a>
+                <a href="#" class="js-footer-modal-link" data-footer-modal-url="../content/cookies.html">Cookies</a> |
+                <a href="/farben.html">Farben</a>
             </small>
         </p>
     </footer>

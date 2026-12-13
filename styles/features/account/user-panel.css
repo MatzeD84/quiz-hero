@@ -67,7 +67,7 @@
 }
 
 .user-panel__avatar-link img {
-    border: var(--border-width-focus) var(--border-style) color-mix(in srgb, var(--color-link) 16%, transparent);
+    border: var(--border-width-focus) var(--border-style) var(--color-border);
     box-shadow: var(--shadow-avatar);
     height: 70px;
     transition: border-color var(--transition-fast), transform var(--transition-fast);

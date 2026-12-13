@@ -59,7 +59,7 @@
 }
 
 .admin-import-summary {
-    background: color-mix(in srgb, var(--color-link) 7%, var(--color-white));
+    background: var(--color-page);
     border: var(--border-subtle);
     color: var(--color-text);
     font-weight: var(--font-weight-bold);
@@ -80,11 +80,11 @@
 }
 
 .admin-import-item--valid {
-    border-color: color-mix(in srgb, var(--color-success) 42%, transparent);
+    border-color: var(--color-success);
 }
 
 .admin-import-item--invalid {
-    border-color: color-mix(in srgb, var(--color-danger) 48%, transparent);
+    border-color: var(--color-danger);
 }
 
 .admin-import-item h3, .admin-import-item p {
