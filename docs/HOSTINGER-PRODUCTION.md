@@ -1,5 +1,11 @@
 # Hostinger production
 
+## Farbpalette und Quizdarstellung – 13.12.2026
+
+Release `91082553a5e5-20261213202006` ist auf Production aktiv. Es enthält die Farbseite, die vereinheitlichte Palette, die neue Rundenauswahl und die Anpassungen an Schrift, Abständen und Antwortmarkierungen. 68 lokale Tests, CSS- und BEM-Prüfungen sowie die serverseitige Freigabe waren erfolgreich. Versionsdatei, Footer-Link, Farbseite und die ausgelieferten Styles wurden über HTTPS geprüft.
+
+Der Code-Rollout benötigte keine Datenbankmigration. Das vorherige Dateirelease für einen Rücksprung ist `73bb60c53c13-20261114153204`.
+
 ## Quizdarstellung, Adminpflege und Bildperformance – 14.11.2026
 
 Release `73bb60c53c13-20261114153204`, Commit `73bb60c53c138fdc6e9fdaec05fa9587c3353103`, auf https://quiz-hero.de aktiviert und per HTTPS bestätigt. Enthält die seit dem letzten Release vorbereiteten Adminverbesserungen, Bildvorschauen/Cache/Vorladen sowie die kompakte Fähigkeitenleiste mit Info-Icon und Punkteanimation. Das Quiz-Modal zeigt nur einsetzbare, unverbrauchte Fähigkeiten; der Header aktualisiert den Punktestand ohne Animation.
